@@ -29,6 +29,7 @@ available as a static fallback and cannot provide automatic country detection
 or server-side email delivery.
 
 The contact form sends messages through Resend. Verify `merobiz.online` as a
-Resend sending domain, then add `RESEND_API_KEY` as a secret for the Cloudflare
-Worker. The sender is `website@merobiz.online`; messages are delivered to
+Resend sending domain, then add `RESEND_API_KEY` as a GitHub Actions secret.
+The Cloudflare deployment workflow will configure it as a Worker secret. The
+sender is `website@merobiz.online`; messages are delivered to
 `hypenest.official.2025@gmail.com`.

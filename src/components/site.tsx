@@ -1,5 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Menu,
+  Music2,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
@@ -13,6 +19,12 @@ const navigationLinks = [
   { label: "FAQ", to: "/faq", reloadDocument: false },
   { label: "About", to: "/about", reloadDocument: false },
   { label: "Contact", to: "/contact", reloadDocument: false },
+] as const;
+
+const socialPlatforms = [
+  { label: "Facebook", Icon: Facebook },
+  { label: "Instagram", Icon: Instagram },
+  { label: "TikTok", Icon: Music2 },
 ] as const;
 
 export function CTAButton({ children = "Get it on Microsoft Store", light = false }: { children?: ReactNode; light?: boolean }) {
@@ -124,7 +136,24 @@ export function CTASection() {
 export function Footer() {
   return (
     <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-      © 2026 Mero Biz (मेरो बिज) · Offline-first ERP & POS
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5">
+        <p>© 2026 Mero Biz (मेरो बिज) · Offline-first ERP &amp; POS</p>
+        <div>
+          <p className="mb-2 font-medium text-foreground">Connect with us soon</p>
+          <ul className="flex flex-wrap justify-center gap-5">
+            {socialPlatforms.map(({ label, Icon }) => (
+              <li
+                key={label}
+                title={`${label} link coming soon`}
+                className="inline-flex items-center gap-2"
+              >
+                <Icon aria-hidden="true" size={16} />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </footer>
   );
 }
