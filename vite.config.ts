@@ -31,7 +31,13 @@ export default defineConfig({
     prerender: {
       enabled: true,
       failOnError: true,
-      filter: ({ path }) => path !== "/sitemap.xml",
+      filter: () => true,
     },
+    pages: [
+      {
+        path: "/sitemap.xml",
+        prerender: { enabled: true, outputPath: "/sitemap.xml" },
+      },
+    ],
   },
 });
