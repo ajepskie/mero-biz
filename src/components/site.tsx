@@ -31,7 +31,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link to="/" className="font-display text-2xl font-bold text-primary">Mero Biz</Link>
+        <Link to="/" className="shrink-0">
+          <img
+            src="/images/mero-biz-logo.svg"
+            alt="Mero Biz"
+            className="h-10 w-40"
+          />
+        </Link>
         <nav className="flex flex-wrap items-center gap-4">
           <Link to="/features" className={l}>Features</Link>
           <Link to="/pricing" reloadDocument className={l}>
