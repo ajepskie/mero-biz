@@ -398,8 +398,8 @@ export const posts: BlogPost[] = [
   },
 ];
 
-export const postsOldestFirst = [...posts].sort(
-  (first, second) => Date.parse(first.date) - Date.parse(second.date),
+export const postsNewestFirst = [...posts].sort(
+  (first, second) => Date.parse(second.date) - Date.parse(first.date),
 );
 
 export const faqs = [
