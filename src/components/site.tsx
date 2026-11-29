@@ -396,7 +396,11 @@ export const posts: BlogPost[] = [
       },
     ],
   },
-].sort((first, second) => Date.parse(first.date) - Date.parse(second.date));
+];
+
+export const postsOldestFirst = [...posts].sort(
+  (first, second) => Date.parse(first.date) - Date.parse(second.date),
+);
 
 export const faqs = [
   ["Does Mero Biz work without internet?", "Yes. Mero Biz is 100% offline-first. All financial, inventory and customer data is stored locally on your device, so billing and reports work with no internet connection."],

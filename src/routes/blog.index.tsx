@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { posts } from "@/components/site";
+import { postsOldestFirst } from "@/components/site";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({ meta: [
@@ -17,7 +17,7 @@ function Blog() {
     <section className="mx-auto max-w-4xl px-5 py-16">
       <h1 className="font-display text-5xl font-bold">Blog</h1>
       <div className="mt-10 space-y-5">
-        {posts.map((p) => (
+        {postsOldestFirst.map((p) => (
           <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className="block rounded-2xl border bg-card p-7 transition hover:border-primary">
             <div className="text-sm text-muted-foreground">{p.date}</div>
             <h2 className="mt-2 font-display text-2xl font-bold">{p.title}</h2>

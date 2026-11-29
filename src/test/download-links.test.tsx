@@ -7,7 +7,7 @@ import {
   PLAY_URL,
   STORE_URL,
   faqs,
-  posts,
+  postsOldestFirst,
 } from "@/components/site";
 
 describe("Download links", () => {
@@ -37,7 +37,7 @@ describe("Download links", () => {
   });
 
   it("orders blog posts from oldest to newest", () => {
-    const dates = posts.map(({ date }) => Date.parse(date));
+    const dates = postsOldestFirst.map(({ date }) => Date.parse(date));
 
     expect(dates).toEqual([...dates].sort((first, second) => first - second));
   });
