@@ -19,7 +19,7 @@ export default defineConfig({
       wrangler: {
         workers_dev: true,
         assets: {
-          run_worker_first: ["/pricing", "/pricing/*"],
+          run_worker_first: ["/pricing", "/pricing/*", "/contact", "/contact/*"],
         },
       },
     },

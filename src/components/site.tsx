@@ -1,8 +1,19 @@
 import { Link } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.elevenleaves.mero_biz&pcampaignid=web_share";
 export const STORE_URL = "https://apps.microsoft.com/detail/9P5QGP9P0R6T?hl=en-us&gl=AE&ocid=pdpshare";
+
+const navigationLinks = [
+  { label: "Features", to: "/features", reloadDocument: false },
+  { label: "Pricing", to: "/pricing", reloadDocument: true },
+  { label: "Blog", to: "/blog", reloadDocument: false },
+  { label: "FAQ", to: "/faq", reloadDocument: false },
+  { label: "About", to: "/about", reloadDocument: false },
+  { label: "Contact", to: "/contact", reloadDocument: false },
+] as const;
 
 export function CTAButton({ children = "Get it on Microsoft Store", light = false }: { children?: ReactNode; light?: boolean }) {
   return (
@@ -27,27 +38,71 @@ export function DownloadButtons({ light = false }: { light?: boolean }) {
 }
 
 export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const l = "text-sm font-medium text-muted-foreground hover:text-foreground [&.active]:text-foreground";
+  const mobileLink =
+    "block rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground [&.active]:text-foreground";
+
   return (
     <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link to="/" className="shrink-0">
-          <img
-            src="/images/mero-biz-logo.svg"
-            alt="Mero Biz"
-            className="h-10 w-40"
-          />
-        </Link>
-        <nav className="flex flex-wrap items-center gap-4">
-          <Link to="/features" className={l}>Features</Link>
-          <Link to="/pricing" reloadDocument className={l}>
-            Pricing
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="flex items-center justify-between py-4">
+          <Link to="/" className="shrink-0">
+            <img src="/images/mero-biz-logo.svg" alt="Mero Biz" className="h-10 w-40" />
           </Link>
-          <Link to="/blog" className={l}>Blog</Link>
-          <Link to="/faq" className={l}>FAQ</Link>
-          <Link to="/about" className={l}>About</Link>
-          <Link to="/contact" className={l}>Contact</Link>
-          <a href={STORE_URL} target="_blank" rel="noreferrer" className="hidden rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:inline">Download</a>
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 md:flex">
+            {navigationLinks.map(({ label, to, reloadDocument }) => (
+              <Link key={to} to={to} reloadDocument={reloadDocument} className={l}>
+                {label}
+              </Link>
+            ))}
+            <a
+              href={STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+            >
+              Download
+            </a>
+          </nav>
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+          </button>
+        </div>
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className={`border-t py-3 md:hidden ${mobileMenuOpen ? "block" : "hidden"}`}
+        >
+          <div className="flex flex-col gap-1">
+            {navigationLinks.map(({ label, to, reloadDocument }) => (
+              <Link
+                key={to}
+                to={to}
+                reloadDocument={reloadDocument}
+                className={mobileLink}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
+            <a
+              href={STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Download
+            </a>
+          </div>
         </nav>
       </div>
     </header>

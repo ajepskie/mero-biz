@@ -24,5 +24,11 @@ Actions secrets before the Cloudflare deployment can succeed:
 
 The Worker uses the `workers.dev` URL by default. Connect the production domain
 to the Worker in Cloudflare after deployment to enable country-based pricing
-for visitors to that domain. GitHub Pages remains available as a static fallback
-and cannot provide automatic country detection.
+and contact form submissions for visitors to that domain. GitHub Pages remains
+available as a static fallback and cannot provide automatic country detection
+or server-side email delivery.
+
+The contact form sends messages through Resend. Verify `merobiz.online` as a
+Resend sending domain, then add `RESEND_API_KEY` as a secret for the Cloudflare
+Worker. The sender is `website@merobiz.online`; messages are delivered to
+`hypenest.official.2025@gmail.com`.
