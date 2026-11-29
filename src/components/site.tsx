@@ -167,10 +167,228 @@ export const features = [
   ["/images/feature-coop.jpg", "Cooperative Banking", "Member passbooks, reducing-balance EMI loans and statutory reserve fund allocations."],
 ] as const;
 
-export const posts = [
+export type BlogContentPart = string | { text: string; href: string; external?: boolean };
+
+export type BlogContentBlock =
+  | { type: "paragraph"; content: BlogContentPart[] }
+  | { type: "heading"; level: 2 | 3; text: string }
+  | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "rule" };
+
+type BlogFaq = { question: string; answer: string };
+
+type BlogPost = {
+  author: string;
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  body?: string[];
+  content?: BlogContentBlock[];
+  faqs?: BlogFaq[];
+  authorUrl?: string;
+  authorDescription?: string;
+};
+
+export const posts: BlogPost[] = [
   { author: "Sadiksha Rana", slug: "why-offline-first", title: "Why offline-first beats the cloud for small businesses", date: "Nov 20, 2026", excerpt: "Internet outages shouldn't stop your counter. Here's how local data keeps you fast and fee-free.", body: ["Most POS systems stop working the moment the internet drops. For a busy shop or restaurant, that means lost sales and angry queues.", "Mero Biz stores all financial, inventory and customer data locally on your device. Billing stays instant, and you never pay a monthly cloud database fee.", "When you do connect, features like IRD CBMS sync run in the background — your business never waits on the network."] },
   { author: "Sadiksha Rana", slug: "nepal-vat-compliance", title: "Staying compliant with the Nepal VAT Act", date: "Nov 12, 2026", excerpt: "Annex 5 & 6 books, tax invoices, credit notes and BS/AD calendars — handled automatically.", body: ["Nepal's VAT rules require proper sales and purchase books, correctly formatted tax invoices, and credit notes.", "Mero Biz generates Annex 5 Sales and Annex 6 Purchase Books, Schedule 5 invoices and Schedule 7 credit notes, with a trailing 12-month VAT threshold meter.", "Dual Bikram Sambat and AD calendars mean your reports always match what the tax office expects."] },
   { author: "Sadiksha Rana", slug: "one-app-six-industries", title: "One app, six industries", date: "Nov 3, 2026", excerpt: "From grocery to hotels to cooperatives — how Mero Biz adapts to the way you work.", body: ["Every business is different. A salon needs service timers; a hotel needs a room grid; a cooperative needs passbooks.", "Mero Biz ships six industry verticals in a single install, so you only see the tools your business needs.", "Growing into a new line of business? Switch on another vertical — no new software required."] },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
+    slug: "small-business-management-philippines",
+    title: "Small Business Management in the Philippines: 7 Practical Steps",
+    date: "Nov 30, 2026",
+    excerpt:
+      "Learn how Filipino business owners can manage sales, inventory, expenses, and records in 7 practical steps. Run your store like a system.",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "Good small business management in the Philippines comes down to one habit: knowing your numbers every day, not once a month. The Philippine Statistics Authority recorded 1,246,373 business enterprises in 2023, and 99.63% of them are MSMEs, which provide 66.97% of the country's jobs (source: ",
+          {
+            text: "DTI MSME Statistics",
+            href: "https://dti.gov.ph/businesses/msmes/msmeresources/msme-statistics",
+            external: true,
+          },
+          "). Most Filipino business owners are small, and most run on memory, notebooks, and chat messages. This guide gives you seven steps to move from guesswork to a simple system.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Why Small Business Management in the Philippines Needs a System" },
+      {
+        type: "paragraph",
+        content: [
+          "ADB data shows wholesale and retail trade made up 48.7% of Philippine MSMEs in 2024 (source: ",
+          {
+            text: "Manila Bulletin, ADB report",
+            href: "https://mb.com.ph/2025/11/13/philippine-msmes-keep-growing-despite-challenges-says-adb",
+            external: true,
+          },
+          "). Nearly half of small businesses sell products, so stock, cash, and pricing decide whether you profit. A busy owner who tracks none of these can sell a lot and still not know if the business is making money.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 1: Separate Business Money From Personal Money" },
+      {
+        type: "paragraph",
+        content: [
+          "Open a separate account, or at least a separate e-wallet, for the business. Pay yourself a fixed amount. Mixed money is the most common reason owners can't tell profit from cash on hand.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 2: Record Every Sale, Every Day" },
+      {
+        type: "paragraph",
+        content: [
+          "Write down or log each sale, including credit (utang) and online orders. Do it at closing time at the latest. A daily record shows your best-selling items and your slow days, and it makes month-end easy.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 3: Track Inventory Before You Run Out" },
+      {
+        type: "paragraph",
+        content: [
+          "For each item, note the quantity on hand, cost, and selling price. Set a reorder point, the stock level at which you buy more. This works for a sari-sari store and a boutique alike. It prevents lost sales from empty shelves and cash stuck in items that don't move.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 4: Log Expenses, Including the Small Ones" },
+      {
+        type: "paragraph",
+        content: [
+          "Rent, electricity, delivery fees, packaging, and load all count. Small daily expenses add up quickly and are often missing from owners' estimates. Use one list, sorted by category, so you can see where money leaks.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 5: Keep Your Government Requirements in Order" },
+      {
+        type: "paragraph",
+        content: [
+          "Registered businesses must keep proper records, receipts, and permits (DTI, BIR, and your LGU or barangay). Rules and deadlines change, so confirm current requirements with the ",
+          {
+            text: "BIR",
+            href: "https://www.bir.gov.ph",
+            external: true,
+          },
+          " or a licensed accountant. Clean sales and expense records make that conversation much faster.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 6: Review Three Numbers Every Week" },
+      { type: "paragraph", content: ["Check these once a week:"] },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Total sales for the week",
+          "Total expenses for the week",
+          "Gross profit, which is sales minus the cost of the goods you sold",
+        ],
+      },
+      { type: "paragraph", content: ["If profit drops, you'll catch it in days, not months."] },
+      { type: "heading", level: 2, text: "Step 7: Move From Notebook to a Business Management Tool" },
+      {
+        type: "paragraph",
+        content: [
+          "Notebooks and spreadsheets work at the start. They break when you add staff, more products, or a second branch: entries get lost, formulas break, and no one can check anything remotely. That's the point to use dedicated software. Mero Biz is built for Philippine business owners who already have a store or business and want to manage it in one place. Compare plans on the ",
+          { text: "Mero Biz pricing page", href: "/pricing" },
+          " before you decide.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items: [
+          "Separate business and personal money first.",
+          "Record sales and expenses daily, not monthly.",
+          "Track stock with reorder points.",
+          "Review sales, expenses, and gross profit weekly.",
+          "Move to software when notebooks stop scaling.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      { type: "heading", level: 3, text: "How do I manage a small business in the Philippines as a beginner?" },
+      {
+        type: "paragraph",
+        content: [
+          "Start with three habits: separate business and personal money, record daily sales and expenses, and check your profit weekly. Add inventory tracking once your product list grows.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Do I need software for a small store in the Philippines?" },
+      {
+        type: "paragraph",
+        content: [
+          "Not on day one. A notebook or spreadsheet works for a single owner with few products. Switch to software when you have staff, many items, or more than one location, because mistakes become costly then.",
+        ],
+      },
+      { type: "heading", level: 3, text: "What records should a small business owner keep?" },
+      {
+        type: "paragraph",
+        content: [
+          "Keep sales records, expense receipts, inventory counts, and your registration and permit documents. Ask the BIR or a licensed accountant which books and receipts your business type requires.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How often should I check my inventory?" },
+      {
+        type: "paragraph",
+        content: [
+          "Quick-check fast-moving items weekly and do a full count monthly. Set a reorder point for each item so you know when to restock.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How can I tell if my business is really profitable?" },
+      {
+        type: "paragraph",
+        content: [
+          "Subtract your costs (goods sold plus rent, utilities, wages, and other expenses) from your sales. If you pay yourself from the till without tracking this, you can't be sure, which is why daily records matter.",
+        ],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content: [
+          "Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including ",
+          { text: "Mero Biz", href: "/" },
+          ". Connect on ",
+          {
+            text: "LinkedIn",
+            href: "https://www.linkedin.com/in/ajep-aguirre/",
+            external: true,
+          },
+          ".",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Sources: Philippine Statistics Authority and DTI MSME statistics (2023); ADB MSME report via Manila Bulletin (Nov 2025).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I manage a small business in the Philippines as a beginner?",
+        answer:
+          "Start with three habits: separate business and personal money, record daily sales and expenses, and check your profit weekly. Add inventory tracking once your product list grows.",
+      },
+      {
+        question: "Do I need software for a small store in the Philippines?",
+        answer:
+          "Not on day one. A notebook or spreadsheet works for a single owner with few products. Switch to software when you have staff, many items, or more than one location, because mistakes become costly then.",
+      },
+      {
+        question: "What records should a small business owner keep?",
+        answer:
+          "Keep sales records, expense receipts, inventory counts, and your registration and permit documents. Ask the BIR or a licensed accountant which books and receipts your business type requires.",
+      },
+      {
+        question: "How often should I check my inventory?",
+        answer:
+          "Quick-check fast-moving items weekly and do a full count monthly. Set a reorder point for each item so you know when to restock.",
+      },
+      {
+        question: "How can I tell if my business is really profitable?",
+        answer:
+          "Subtract your costs (goods sold plus rent, utilities, wages, and other expenses) from your sales. If you pay yourself from the till without tracking this, you can't be sure, which is why daily records matter.",
+      },
+    ],
+  },
 ];
 
 export const faqs = [
@@ -183,11 +401,37 @@ export const faqs = [
   ["Is my data safe?", "Your data never leaves your device unless you choose to sync, which keeps it private and under your control."],
 ] as const;
 
-export function Byline({ author, date }: { author: string; date: string }) {
+export function Byline({
+  author,
+  date,
+  authorUrl,
+  authorDescription,
+}: {
+  author: string;
+  date: string;
+  authorUrl?: string;
+  authorDescription?: string;
+}) {
   return (
     <div className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
       <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">{author[0]}</div>
-      <div><Link to="/about" className="font-semibold text-foreground">{author}</Link> · Founder & developer of Mero Biz · {date}</div>
+      <div>
+        {authorUrl ? (
+          <a
+            href={authorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-foreground"
+          >
+            {author}
+          </a>
+        ) : (
+          <Link to="/about" className="font-semibold text-foreground">
+            {author}
+          </Link>
+        )}{" "}
+        · {authorDescription ?? "Founder & developer of Mero Biz"} · {date}
+      </div>
     </div>
   );
 }
