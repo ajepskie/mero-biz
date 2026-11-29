@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #009989;
+      }
+    </style>
+  </defs>
+  <!-- Generator: Adobe Illustrator 28.6.0, SVG Export Plug-In . SVG Version: 1.2.0 Build 709)  -->
+  <g>
+    <g id="Layer_1">
+      <g>
+        <polygon class="cls-1" points="28.81 7.47 25.7 4.36 14.43 15.63 17.49 18.79 28.81 7.47"/>
+        <path class="cls-1" d="M6.52,15.87v8.44C6.52,27.91,3.6,30.83,0,30.83V9.06l6.52,6.81Z"/>
+        <path class="cls-1" d="M17.49,18.79l-1.6,1.6c-1.42,1.42-3.72,1.39-5.1-.06l-4.27-4.46L0,9.06v-.35s0-.03,0-.04c.02-1.25,1.04-2.26,2.3-2.26h1.13c.32,0,.63.05.92.14h0c.92.11,1.81.52,2.51,1.24l10.63,11Z"/>
+        <polygon class="cls-1" points="32 1.17 29.99 8.69 24.48 3.19 32 1.17"/>
+        <path class="cls-1" d="M15.94,23.01l1.1-.76v8.58h-5.11v-6.82l1.52-.11c.88-.06,1.73-.37,2.5-.89Z"/>
+        <polygon class="cls-1" points="18.41 21.13 23.69 15.12 23.69 30.83 18.41 30.83 18.41 21.13"/>
+        <polygon class="cls-1" points="29.19 9.95 29.19 30.83 25.05 30.83 25.05 14.42 29.19 9.95"/>
+      </g>
+    </g>
+  </g>
+</svg>
