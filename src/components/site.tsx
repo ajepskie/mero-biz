@@ -188,6 +188,7 @@ type BlogPost = {
   faqs?: BlogFaq[];
   authorUrl?: string;
   authorDescription?: string;
+  image?: { src: string; alt: string; photoUrl: string; credit: string };
 };
 
 export const posts: BlogPost[] = [
@@ -203,6 +204,12 @@ export const posts: BlogPost[] = [
     date: "Nov 30, 2026",
     excerpt:
       "Learn how Filipino business owners can manage sales, inventory, expenses, and records in 7 practical steps. Run your store like a system.",
+    image: {
+      src: "/images/blog-small-business-management.jpg",
+      alt: "A friendly shopkeeper stands behind shelves of homemade preserves.",
+      photoUrl: "https://www.pexels.com/photo/smiling-shopkeeper-with-homemade-preserves-34674788/",
+      credit: "Demetra Ioannidou",
+    },
     content: [
       {
         type: "paragraph",
@@ -389,7 +396,7 @@ export const posts: BlogPost[] = [
       },
     ],
   },
-];
+].sort((first, second) => Date.parse(first.date) - Date.parse(second.date));
 
 export const faqs = [
   ["Does Mero Biz work without internet?", "Yes. Mero Biz is 100% offline-first. All financial, inventory and customer data is stored locally on your device, so billing and reports work with no internet connection."],

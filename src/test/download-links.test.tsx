@@ -1,7 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { DownloadButtons, Footer, PLAY_URL, STORE_URL, faqs } from "@/components/site";
+import {
+  DownloadButtons,
+  Footer,
+  PLAY_URL,
+  STORE_URL,
+  faqs,
+  posts,
+} from "@/components/site";
 
 describe("Download links", () => {
   it("offers both the Microsoft Store and Google Play", () => {
@@ -27,5 +34,11 @@ describe("Download links", () => {
       expect(screen.getByText(platform)).toBeInTheDocument();
       expect(screen.getByText(platform).closest("a")).toBeNull();
     }
+  });
+
+  it("orders blog posts from oldest to newest", () => {
+    const dates = posts.map(({ date }) => Date.parse(date));
+
+    expect(dates).toEqual([...dates].sort((first, second) => first - second));
   });
 });

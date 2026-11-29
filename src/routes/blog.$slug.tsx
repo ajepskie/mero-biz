@@ -23,6 +23,20 @@ export const Route = createFileRoute("/blog/$slug")({
           { property: "og:type", content: "article" },
           { property: "og:url", content: `/blog/${loaderData.slug}` },
           { name: "author", content: loaderData.author },
+          ...(loaderData.image
+            ? [
+                {
+                  property: "og:image",
+                  content: `https://merobiz.online${loaderData.image.src}`,
+                },
+                { property: "og:image:alt", content: loaderData.image.alt },
+                { name: "twitter:card", content: "summary_large_image" },
+                {
+                  name: "twitter:image",
+                  content: `https://merobiz.online${loaderData.image.src}`,
+                },
+              ]
+            : []),
         ]
       : [{ title: "Post not found — Mero Biz" }, { name: "robots", content: "noindex" }],
     links: loaderData ? [{ rel: "canonical", href: `/blog/${loaderData.slug}` }] : [],
@@ -36,6 +50,9 @@ export const Route = createFileRoute("/blog/$slug")({
               headline: loaderData.title,
               description: loaderData.excerpt,
               datePublished: new Date(loaderData.date).toISOString().slice(0, 10),
+              ...(loaderData.image
+                ? { image: `https://merobiz.online${loaderData.image.src}` }
+                : {}),
               author: {
                 "@type": "Person",
                 name: loaderData.author,
@@ -79,6 +96,30 @@ function Post() {
           authorUrl={p.authorUrl}
           authorDescription={p.authorDescription}
         />
+        {p.image && (
+          <figure className="mt-8">
+            <img
+              src={p.image.src}
+              alt={p.image.alt}
+              width={1600}
+              height={1067}
+              loading="eager"
+              decoding="async"
+              className="aspect-[3/2] w-full rounded-2xl object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              Photo by{" "}
+              <a
+                href={p.image.photoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                {p.image.credit} on Pexels
+              </a>
+            </figcaption>
+          </figure>
+        )}
         {p.content ? (
           <BlogContent blocks={p.content} />
         ) : (
