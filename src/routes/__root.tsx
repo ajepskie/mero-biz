@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Mero Biz" },
       { name: "description", content: "Offline-first ERP & POS" },
       { name: "author", content: "Mero Biz" },
+      { name: "google-adsense-account", content: "ca-pub-1594764610843061" },
       { property: "og:title", content: "Mero Biz" },
       { property: "og:description", content: "Offline-first ERP & POS" },
       { property: "og:type", content: "website" },
