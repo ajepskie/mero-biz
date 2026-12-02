@@ -21,7 +21,7 @@ export const Route = createFileRoute("/blog/$slug")({
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.excerpt },
           { property: "og:type", content: "article" },
-          { property: "og:url", content: `/blog/${loaderData.slug}` },
+          { property: "og:url", content: `https://merobiz.online/blog/${loaderData.slug}/` },
           { name: "author", content: loaderData.author },
           ...(loaderData.image
             ? [
@@ -39,7 +39,9 @@ export const Route = createFileRoute("/blog/$slug")({
             : []),
         ]
       : [{ title: "Post not found — Mero Biz" }, { name: "robots", content: "noindex" }],
-    links: loaderData ? [{ rel: "canonical", href: `/blog/${loaderData.slug}` }] : [],
+    links: loaderData
+      ? [{ rel: "canonical", href: `https://merobiz.online/blog/${loaderData.slug}/` }]
+      : [],
     scripts: loaderData
       ? [
           {

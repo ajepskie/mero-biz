@@ -8,8 +8,8 @@ export const Route = createFileRoute("/")({
     { property: "og:title", content: "Mero Biz — Offline-First ERP & POS" },
     { property: "og:description", content: "Run your whole business offline with zero cloud fees." },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: "/" },
-  ], links: [{ rel: "canonical", href: "/" }], scripts: [{ type: "application/ld+json", children: JSON.stringify({
+    { property: "og:url", content: "https://merobiz.online/" },
+  ], links: [{ rel: "canonical", href: "https://merobiz.online/" }], scripts: [{ type: "application/ld+json", children: JSON.stringify({
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Mero Biz", alternateName: ["मेरो बिज", "Karobar Ghar"],
     applicationCategory: "BusinessApplication", operatingSystem: "Windows, Android",
     description: "Offline-first ERP and POS for retail, restaurant, hotel, salon, wholesale and cooperative businesses.",

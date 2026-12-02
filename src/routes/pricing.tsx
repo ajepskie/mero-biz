@@ -23,9 +23,9 @@ export const Route = createFileRoute("/pricing")({
         property: "og:description",
         content: "Choose a Mero Biz plan that works for your business, with local pricing.",
       },
-      { property: "og:url", content: "/pricing" },
+      { property: "og:url", content: "https://merobiz.online/pricing/" },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+    links: [{ rel: "canonical", href: "https://merobiz.online/pricing/" }],
   }),
   component: Pricing,
 });
