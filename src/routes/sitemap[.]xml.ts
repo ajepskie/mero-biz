@@ -6,8 +6,11 @@ const staticPaths = ["/", "/features", "/pricing", "/blog", "/faq", "/about", "/
 
 function createSitemap() {
   const urls = [
-    ...staticPaths,
-    ...posts.map(({ slug }) => `/blog/${encodeURIComponent(slug)}`),
+    "/",
+    ...staticPaths
+      .filter((path) => path !== "/")
+      .map((path) => `${path}/`),
+    ...posts.map(({ slug }) => `/blog/${encodeURIComponent(slug)}/`),
   ];
   const entries = urls
     .map((path) => `  <url><loc>${siteOrigin}${path}</loc></url>`)
