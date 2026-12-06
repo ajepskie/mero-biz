@@ -22,8 +22,8 @@ const navigationLinks = [
 ] as const;
 
 const socialPlatforms = [
-  { label: "Facebook", Icon: Facebook },
-  { label: "Instagram", Icon: Instagram },
+  { label: "Facebook", Icon: Facebook, href: "https://www.facebook.com/merobizph/" },
+  { label: "Instagram", Icon: Instagram, href: "https://www.instagram.com/merobizph/" },
   { label: "TikTok", Icon: Music2 },
 ] as const;
 
@@ -139,18 +139,39 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5">
         <p>© 2026 Mero Biz (मेरो बिज) · Offline-first ERP &amp; POS</p>
         <div>
-          <p className="mb-2 font-medium text-foreground">Connect with us soon</p>
+          <p className="mb-2 font-medium text-foreground">Connect with us</p>
           <ul className="flex flex-wrap justify-center gap-5">
-            {socialPlatforms.map(({ label, Icon }) => (
-              <li
-                key={label}
-                title={`${label} link coming soon`}
-                className="inline-flex items-center gap-2"
-              >
-                <Icon aria-hidden="true" size={16} />
-                {label}
-              </li>
-            ))}
+            {socialPlatforms.map((platform) => {
+              const { label, Icon } = platform;
+              const content = (
+                <>
+                  <Icon aria-hidden="true" size={16} />
+                  {label}
+                </>
+              );
+
+              return (
+                <li key={label}>
+                  {"href" in platform ? (
+                    <a
+                      href={platform.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 hover:text-foreground"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <span
+                      title="TikTok link coming soon"
+                      className="inline-flex items-center gap-2"
+                    >
+                      {content}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

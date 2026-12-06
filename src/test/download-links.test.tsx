@@ -26,14 +26,19 @@ describe("Download links", () => {
     expect(downloadFaq?.[1]).toContain("Google Play");
   });
 
-  it("shows social profiles as coming soon without linking to placeholder URLs", () => {
+  it("links the Facebook and Instagram profiles and leaves TikTok pending", () => {
     render(<Footer />);
 
-    expect(screen.getByText("Connect with us soon")).toBeInTheDocument();
-    for (const platform of ["Facebook", "Instagram", "TikTok"]) {
-      expect(screen.getByText(platform)).toBeInTheDocument();
-      expect(screen.getByText(platform).closest("a")).toBeNull();
-    }
+    expect(screen.getByText("Connect with us")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Facebook" })).toHaveAttribute(
+      "href",
+      "https://www.facebook.com/merobizph/",
+    );
+    expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/merobizph/",
+    );
+    expect(screen.getByText("TikTok").closest("a")).toBeNull();
   });
 
   it("orders blog posts from newest to oldest", () => {
