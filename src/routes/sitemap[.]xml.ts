@@ -4,16 +4,41 @@ import { posts } from "@/components/site";
 const siteOrigin = "https://merobiz.online";
 const staticPaths = ["/", "/features", "/pricing", "/blog", "/faq", "/about", "/contact"];
 
-function createSitemap() {
-  const urls = [
-    "/",
-    ...staticPaths
-      .filter((path) => path !== "/")
-      .map((path) => `${path}/`),
-    ...posts.map(({ slug }) => `/blog/${encodeURIComponent(slug)}/`),
-  ];
-  const entries = urls
-    .map((path) => `  <url><loc>${siteOrigin}${path}</loc></url>`)
+function escapeXml(value: string) {
+  return value.replace(/[<>&"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "<": "&lt;",
+      ">": "&gt;",
+      "&": "&amp;",
+      '"': "&quot;",
+      "'": "&apos;",
+    };
+    return entities[character];
+  });
+}
+
+function formatLastMod(date: string) {
+  const timestamp = Date.parse(date);
+  return Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : null;
+}
+
+export function createSitemap() {
+  const staticEntries = staticPaths.map((path) =>
+    path === "/" ? "/" : `${path}/`,
+  );
+
+  const entries = [
+    ...staticEntries.map(
+      (path) =>
+        `  <url>\n    <loc>${escapeXml(`${siteOrigin}${path}`)}</loc>\n  </url>`,
+    ),
+    ...posts.map(
+      ({ slug, date }) => {
+        const lastMod = formatLastMod(date);
+        return `  <url>\n    <loc>${escapeXml(`${siteOrigin}/blog/${encodeURIComponent(slug)}/`)}</loc>${lastMod ? `\n    <lastmod>${lastMod}</lastmod>` : ""}\n  </url>`;
+      },
+    ),
+  ]
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
