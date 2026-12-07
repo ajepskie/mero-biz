@@ -22,8 +22,8 @@ const navigationLinks = [
 ] as const;
 
 const socialPlatforms = [
-  { label: "Facebook", Icon: Facebook },
-  { label: "Instagram", Icon: Instagram },
+  { label: "Facebook", Icon: Facebook, href: "https://www.facebook.com/merobizph/" },
+  { label: "Instagram", Icon: Instagram, href: "https://www.instagram.com/merobizph/" },
   { label: "TikTok", Icon: Music2 },
 ] as const;
 
@@ -139,18 +139,39 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5">
         <p>© 2026 Mero Biz (मेरो बिज) · Offline-first ERP &amp; POS</p>
         <div>
-          <p className="mb-2 font-medium text-foreground">Connect with us soon</p>
+          <p className="mb-2 font-medium text-foreground">Connect with us</p>
           <ul className="flex flex-wrap justify-center gap-5">
-            {socialPlatforms.map(({ label, Icon }) => (
-              <li
-                key={label}
-                title={`${label} link coming soon`}
-                className="inline-flex items-center gap-2"
-              >
-                <Icon aria-hidden="true" size={16} />
-                {label}
-              </li>
-            ))}
+            {socialPlatforms.map((platform) => {
+              const { label, Icon } = platform;
+              const content = (
+                <>
+                  <Icon aria-hidden="true" size={16} />
+                  {label}
+                </>
+              );
+
+              return (
+                <li key={label}>
+                  {"href" in platform ? (
+                    <a
+                      href={platform.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 hover:text-foreground"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <span
+                      title="TikTok link coming soon"
+                      className="inline-flex items-center gap-2"
+                    >
+                      {content}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -393,6 +414,254 @@ export const posts: BlogPost[] = [
         question: "How can I tell if my business is really profitable?",
         answer:
           "Subtract your costs (goods sold plus rent, utilities, wages, and other expenses) from your sales. If you pay yourself from the till without tracking this, you can't be sure, which is why daily records matter.",
+      },
+    ],
+  },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
+    slug: "christmas-business-tips-philippines",
+    title: "Christmas Business Tips Philippines: 7 Ways to Prepare Your Business",
+    date: "Dec 6, 2026",
+    excerpt:
+      "Prepare your Philippine small business for Christmas: 13th month pay, inventory, cash flow, and sales tracking. Seven practical tips for the holiday rush.",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "In the Philippines, Christmas is the busiest season for many small businesses. Customers shop for Noche Buena, gifts, and parties, and Simbang Gabi begins on December 16. These Christmas business tips help you prepare in the weeks you have left, from your 13th month pay obligation to your year-end records.",
+        ],
+      },
+      { type: "heading", level: 2, text: "1. Plan for the 13th Month Pay Deadline" },
+      {
+        type: "paragraph",
+        content: [
+          "If you have employees, this is your first obligation. The Department of Labor and Employment (DOLE) reminded private-sector employers to release the 13th month pay on or before December 24, 2026, under ",
+          {
+            text: "Labor Advisory 21, Series of 2026",
+            href: "https://www.sunstar.com.ph/cebu/a-month-of-work-earns-you-13th-month-pay",
+            external: true,
+          },
+          ". DOLE has also said ",
+          {
+            text: "no requests for exemptions or deferred payments will be allowed",
+            href: "https://filipinotimes.net/?p=308010",
+            external: true,
+          },
+          ".",
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          "Employees who worked at least one month during the year are entitled, including those who resigned or were terminated before December.",
+          "The minimum is one-twelfth of the total basic salary earned during the year.",
+          "Other bonuses cannot replace it.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "DOLE has said extra benefits are voluntary and ",
+          {
+            text: "separate from the legally required 13th month pay",
+            href: "https://cebudailynews.inquirer.net/677504/13th-month-pay-cannot-be-substituted-by-other-allowances-dole-bwc",
+            external: true,
+          },
+          ".",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Compute the total now and set the cash aside before you buy extra stock. For questions, call the DOLE hotline at 1349. Confirm your specific case with DOLE or a licensed accountant.",
+        ],
+      },
+      { type: "heading", level: 2, text: "2. Stock Your Best Sellers Early" },
+      {
+        type: "paragraph",
+        content: [
+          "Look at what sold best last Christmas and what sold out first. Order those items before suppliers run short or raise prices. Buy slow-moving items in small batches only. Cash stuck in unsold stock is a common Christmas mistake for small stores.",
+        ],
+      },
+      { type: "heading", level: 2, text: "3. Check Your Margins Before Any Promo" },
+      {
+        type: "paragraph",
+        content: [
+          "A Christmas sale feels good until you find you sold at no profit. For each promo item, write down the cost, the selling price, and the price after the discount. If the profit per item is too thin, offer a bundle instead of a straight discount.",
+        ],
+      },
+      { type: "heading", level: 2, text: "4. Protect Your Cash Flow" },
+      {
+        type: "paragraph",
+        content: [
+          "December brings big inflows and big outflows: supplier payments, 13th month pay, extra staff hours, and delivery costs. Make a simple list of what you must pay each week through January. Collect any unpaid utang from customers before the holidays, when everyone is busy and spending.",
+        ],
+      },
+      { type: "heading", level: 2, text: "5. Track Sales Every Day During the Rush" },
+      {
+        type: "paragraph",
+        content: [
+          "Busy days make owners skip record-keeping, and that's when mistakes happen. At closing time each day, record total sales, top-selling items, and what needs restocking. Daily numbers tell you whether to reorder tomorrow instead of next week.",
+        ],
+      },
+      { type: "heading", level: 2, text: "6. Keep Clean Records for Your Year-End Review" },
+      {
+        type: "paragraph",
+        content: [
+          "Organized records make January easier. You'll need them for your accountant, your ",
+          { text: "BIR", href: "https://www.bir.gov.ph", external: true },
+          " requirements, and DOLE reporting if you have employees. Employers are asked to report 13th month pay compliance through the ",
+          {
+            text: "DOLE Online Compliance Portal",
+            href: "https://reports.dole.gov.ph/",
+            external: true,
+          },
+          ", with a deadline in January. Check the current advisory for the exact date.",
+        ],
+      },
+      { type: "heading", level: 2, text: "7. Review What Worked, Then Plan January" },
+      {
+        type: "paragraph",
+        content: [
+          "After the rush, compare your total sales, expenses, and profit against last month. Note your best items, your slowest days, and what you'd do differently. This review is the basis for your 2027 plan.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What Mero Biz Can Do for Your Business This Christmas" },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz is built for Philippine business owners who already have a store or business and want to manage it in one place. For the Christmas season, it can help you:",
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          "Process counter sales with POS billing and keep sales records for your daily review.",
+          "Monitor stock with barcode scanning, batch tracking, and expiry protection.",
+          "Keep financial, inventory, and customer data on your device so billing and reports remain available offline.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "See the available plans on the ",
+          { text: "Mero Biz pricing page", href: "/pricing" },
+          ", and start before the rush, not in the middle of it.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items: [
+          "Release 13th month pay on or before December 24, 2026.",
+          "Stock your best sellers early and buy slow items in small batches.",
+          "Compute margins before any promo.",
+          "Track sales daily, even on the busiest days.",
+          "Keep clean records for your January review and reporting.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      {
+        type: "heading",
+        level: 3,
+        text: "When is the 13th month pay deadline in 2026?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Private-sector employers must release 13th month pay on or before December 24, 2026. DOLE has said no exemptions or deferred payments are allowed.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Who is entitled to 13th month pay?" },
+      {
+        type: "paragraph",
+        content: [
+          "Rank-and-file private-sector employees who worked at least one month during the year are entitled, including those who resigned or were terminated before December. The minimum is one-twelfth of the total basic salary earned during the year.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "How do I prepare my small business for Christmas?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Plan your 13th month pay budget, stock your best-selling items early, check your margins before running promos, protect your cash flow, track sales daily, and keep clean records for your year-end review.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "How much inventory should I buy for Christmas?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Start from last year's sales of each item, add a realistic growth estimate, and avoid buying slow-moving items in bulk. If you have no records yet, buy in smaller batches and restock the items that sell out first.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "Should I run Christmas discounts?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Only after you compute your margin. A discount that cuts profit to zero means more sales but no gain. Test a bundle or a small discount on selected items first.",
+        ],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content: [
+          "Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including ",
+          { text: "Mero Biz", href: "/" },
+          ". Connect on ",
+          {
+            text: "LinkedIn",
+            href: "https://www.linkedin.com/in/ajep-aguirre/",
+            external: true,
+          },
+          ".",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Sources: DOLE Labor Advisory 21, Series of 2026 (via SunStar); DOLE-BWC statements (via Cebu Daily News); Filipino Times. This article is general information, not legal or tax advice.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When is the 13th month pay deadline in 2026?",
+        answer:
+          "Private-sector employers must release 13th month pay on or before December 24, 2026. DOLE has said no exemptions or deferred payments are allowed.",
+      },
+      {
+        question: "Who is entitled to 13th month pay?",
+        answer:
+          "Rank-and-file private-sector employees who worked at least one month during the year are entitled, including those who resigned or were terminated before December. The minimum is one-twelfth of the total basic salary earned during the year.",
+      },
+      {
+        question: "How do I prepare my small business for Christmas?",
+        answer:
+          "Plan your 13th month pay budget, stock your best-selling items early, check your margins before running promos, protect your cash flow, track sales daily, and keep clean records for your year-end review.",
+      },
+      {
+        question: "How much inventory should I buy for Christmas?",
+        answer:
+          "Start from last year's sales of each item, add a realistic growth estimate, and avoid buying slow-moving items in bulk. If you have no records yet, buy in smaller batches and restock the items that sell out first.",
+      },
+      {
+        question: "Should I run Christmas discounts?",
+        answer:
+          "Only after you compute your margin. A discount that cuts profit to zero means more sales but no gain. Test a bundle or a small discount on selected items first.",
       },
     ],
   },
