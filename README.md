@@ -66,6 +66,10 @@ This repository contains the Mero Biz marketing and support website. It includes
 - A contact form
 - Search-engine metadata, canonical links and structured data
 
+Contact form delivery uses Resend. Set the `RESEND_API_KEY` GitHub Actions secret so the
+deployment workflow can configure the Cloudflare Worker, and verify `merobiz.online` as a
+Resend sending domain for the website sender address.
+
 ## Technology
 
 The website is built with:

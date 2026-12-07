@@ -1,4 +1,4 @@
-export const contactRecipient = "hypenest.official.2025@gmail.com";
+export const contactRecipient = "merobiz.hekbean@gmail.com";
 
 export const contactBusinessTypes = [
   "Retail",

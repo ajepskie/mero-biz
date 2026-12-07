@@ -22,6 +22,7 @@ describe("contact email delivery", () => {
     const validatedSubmission = contactFormSchema.parse(submission);
     await sendContactEmail(validatedSubmission, "test-api-key");
 
+    expect(contactRecipient).toBe("merobiz.hekbean@gmail.com");
     const [url, options] = fetchMock.mock.calls[0] ?? [];
     expect(url).toBe("https://api.resend.com/emails");
     expect(options?.headers).toEqual({
