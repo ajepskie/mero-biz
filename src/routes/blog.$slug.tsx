@@ -6,6 +6,7 @@ import {
   type BlogContentBlock,
   type BlogContentPart,
 } from "@/components/site";
+import { AdSenseAd } from "@/components/adsense-ad";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -129,6 +130,9 @@ function Post() {
             {p.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
+        <div className="mt-12">
+          <AdSenseAd type="square" />
+        </div>
       </article>
       <CTASection />
     </>
