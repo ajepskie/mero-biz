@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   Byline,
@@ -143,19 +144,18 @@ function BlogContent({ blocks }: { blocks: BlogContentBlock[] }) {
   return (
     <div className="mt-8 space-y-5 text-lg leading-relaxed">
       {blocks.map((block, index) => {
+        let content: ReactNode;
         if (block.type === "paragraph") {
-          return (
+          content = (
             <p key={index}>
               {block.content.map((part, partIndex) => (
                 <InlineContent key={partIndex} part={part} />
               ))}
             </p>
           );
-        }
-
-        if (block.type === "heading") {
+        } else if (block.type === "heading") {
           const Heading = block.level === 2 ? "h2" : "h3";
-          return (
+          content = (
             <Heading
               key={index}
               className={
@@ -167,11 +167,9 @@ function BlogContent({ blocks }: { blocks: BlogContentBlock[] }) {
               {block.text}
             </Heading>
           );
-        }
-
-        if (block.type === "list") {
+        } else if (block.type === "list") {
           const List = block.ordered ? "ol" : "ul";
-          return (
+          content = (
             <List
               key={index}
               className={`space-y-2 pl-6 ${block.ordered ? "list-decimal" : "list-disc"}`}
@@ -179,9 +177,18 @@ function BlogContent({ blocks }: { blocks: BlogContentBlock[] }) {
               {block.items.map((item) => <li key={item}>{item}</li>)}
             </List>
           );
+        } else {
+          content = <hr key={index} className="border-border" />;
         }
 
-        return <hr key={index} className="border-border" />;
+        return (
+          <Fragment key={index}>
+            {content}
+            {index === Math.floor(blocks.length / 2) && (
+              <AdSenseAd type="in-article" />
+            )}
+          </Fragment>
+        );
       })}
     </div>
   );

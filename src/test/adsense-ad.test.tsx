@@ -29,4 +29,17 @@ describe("AdSense ads", () => {
     expect(ad).not.toHaveAttribute("data-full-width-responsive");
     expect(window.adsbygoogle).toEqual([{}]);
   });
+
+  it("renders and initializes the centered in-article ad", () => {
+    window.adsbygoogle = [];
+
+    const { container } = render(<AdSenseAd type="in-article" />);
+    const ad = container.querySelector("ins");
+
+    expect(ad).toHaveAttribute("data-ad-slot", "4963674646");
+    expect(ad).toHaveAttribute("data-ad-format", "fluid");
+    expect(ad).toHaveAttribute("data-ad-layout", "in-article");
+    expect(ad).toHaveStyle({ display: "block", textAlign: "center" });
+    expect(window.adsbygoogle).toEqual([{}]);
+  });
 });
