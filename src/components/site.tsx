@@ -421,6 +421,198 @@ export const posts: BlogPost[] = [
     author: "Hekbean",
     authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
     authorDescription: "Mero Biz",
+    slug: "why-use-mero-biz",
+    title: "Why Use Mero Biz? Honest Strengths and Weaknesses",
+    date: "Dec 12, 2026",
+    excerpt:
+      "Why should Philippine business owners use Mero Biz? Read the strengths, weaknesses, who it fits, pricing basics, and FAQs before you decide.",
+    image: {
+      src: "/images/blog-why-use-mero-biz.jpg",
+      alt: "A woman using her phone inside a small local shop.",
+      photoUrl: "https://www.pexels.com/photo/woman-using-phone-in-a-small-local-shop-37212313/",
+      credit: "Mico Medel",
+    },
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz is a business management application for Philippine business owners who already run a store or business. You should consider it if notebooks and spreadsheets no longer keep up with your sales, stock, and expenses. It is not necessary for a very small stall with a handful of items.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What Is Mero Biz?" },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz brings sales, inventory, expenses, customer records, and POS billing into one offline-first business system. It is built for existing Philippine businesses that want reliable daily records without depending on a constant internet connection.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Why Should a Philippine Business Start Using Mero Biz?" },
+      { type: "heading", level: 3, text: "1. You Stop Guessing and Start Knowing Your Numbers" },
+      {
+        type: "paragraph",
+        content: [
+          "Many owners only learn whether they made money at the end of the month, if at all. Daily sales and expense records let you catch a drop in sales or a spike in costs within days.",
+        ],
+      },
+      { type: "heading", level: 3, text: "2. You Replace Scattered Records With One System" },
+      {
+        type: "paragraph",
+        content: [
+          "Sales in a notebook, orders in Messenger, and expenses in your head create gaps and disagreements. A shared record reduces lost entries and makes it easier to check what was sold or paid.",
+        ],
+      },
+      { type: "heading", level: 3, text: "3. You Can Grow Without the Chaos" },
+      {
+        type: "paragraph",
+        content:
+          ["Adding staff, products, or a second branch can quickly break manual records. Starting a consistent system before that point is easier than repairing messy records later."],
+      },
+      { type: "heading", level: 3, text: "4. Your Data Is Available Without an Internet Connection" },
+      {
+        type: "paragraph",
+        content:
+          ["Mero Biz is offline-first, with financial, inventory, and customer data stored on your device. That keeps billing and reports usable during internet outages and helps avoid lost sales at the counter."],
+      },
+      { type: "heading", level: 3, text: "5. Pricing Is Built for Philippine Owners" },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz shows prices in Philippine pesos for Philippine users and offers plans from 3 months up to 5 years, so you can start with a shorter term and commit longer after it proves useful.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Mero Biz Strengths" },
+      {
+        type: "list",
+        items:
+          [
+            "Flexible plan lengths: choose from 3 months up to 5 years.",
+            "Pesos for Philippine users: no currency guesswork when you budget.",
+            "Built for existing businesses: sales, stock, expenses, and customer records can live in one place.",
+            "Fast counter operations: POS billing works with the offline-first system.",
+            "Offline access: billing and reports do not have to stop when the internet is unavailable.",
+          ],
+      },
+      { type: "heading", level: 2, text: "Mero Biz Weaknesses and When It Is Not the Right Fit" },
+      {
+        type: "list",
+        items:
+          [
+            "It is a paid subscription. A notebook costs almost nothing, so you need to be sure the time and money you save justify the plan.",
+            "It needs a daily habit. Software is only as good as the data you enter; reports will not be reliable if sales and expenses are skipped.",
+            "There is a short learning curve. Allow a few days to set up items and become comfortable with daily use.",
+            "It may be more than a tiny stall needs. A single-owner stall with a handful of items may still be fine with a notebook.",
+          ],
+      },
+      { type: "heading", level: 2, text: "Is Mero Biz Right for You?" },
+      {
+        type: "paragraph",
+        content:
+          ["Mero Biz is a good fit for a store with many items and daily sales, a business with staff or multiple locations, or an owner who needs to track stock, credit, and expenses. It may be unnecessary for a very small operation without a daily record problem."],
+      },
+      { type: "heading", level: 2, text: "How to Get Started" },
+      {
+        type: "list",
+        ordered: true,
+        items:
+          [
+            "Open the Mero Biz pricing page and choose a plan length.",
+            "Add your business details and your main items.",
+            "Record daily sales for one week, then add stock and expense tracking.",
+          ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items:
+          [
+            "Mero Biz is for Philippine business owners who have outgrown scattered records.",
+            "Strengths include flexible plans, Philippine peso pricing, POS billing, inventory records, and offline use.",
+            "Weaknesses include subscription cost, a daily data-entry habit, and a short setup period.",
+            "Start with daily sales, then add stock and expenses.",
+          ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      { type: "heading", level: 3, text: "What is Mero Biz?" },
+      {
+        type: "paragraph",
+        content:
+          ["Mero Biz is a business management application for Philippine business owners who already have a store or business and want to manage sales, stock, expenses, and customer records in one place."],
+      },
+      { type: "heading", level: 3, text: "Who should use Mero Biz?" },
+      {
+        type: "paragraph",
+        content:
+          ["Owners who have outgrown notebooks and spreadsheets, especially businesses with many items, staff, or more than one location, and owners who need daily operating reports."],
+      },
+      { type: "heading", level: 3, text: "How much does Mero Biz cost?" },
+      {
+        type: "paragraph",
+        content:
+          ["Mero Biz offers plans from 3 months up to 5 years, priced in Philippine pesos for Philippine users. Check the Mero Biz pricing page for current prices."],
+      },
+      { type: "heading", level: 3, text: "Do I really need a business app for a small store?" },
+      {
+        type: "paragraph",
+        content:
+          ["Not always. A single-owner stall with a handful of items can manage with a notebook. An app becomes worthwhile when you have more products, staff, or locations and mistakes begin costing money."],
+      },
+      { type: "heading", level: 3, text: "Is Mero Biz hard to learn?" },
+      {
+        type: "paragraph",
+        content:
+          ["Any new tool takes a few days of setup and the habit of entering data daily. Start with daily sales, then add inventory and expenses once that routine feels easy."],
+      },
+      { type: "heading", level: 3, text: "Can I move from a notebook or spreadsheet to Mero Biz?" },
+      {
+        type: "paragraph",
+        content:
+          ["Yes. Start with today's sales and add your item list, while keeping your old notebook as an archive for earlier records."],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content:
+          ["Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including Mero Biz."],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is Mero Biz?",
+        answer:
+          "Mero Biz is a business management application for Philippine business owners who already have a store or business and want to manage sales, stock, expenses, and customer records in one place.",
+      },
+      {
+        question: "Who should use Mero Biz?",
+        answer:
+          "Owners who have outgrown notebooks and spreadsheets, such as stores with many items, staff, or more than one location.",
+      },
+      {
+        question: "How much does Mero Biz cost?",
+        answer:
+          "Mero Biz offers plans from 3 months up to 5 years, priced in Philippine pesos for Philippine users. Check the pricing page for current prices.",
+      },
+      {
+        question: "Do I really need a business app for a small store?",
+        answer:
+          "Not always. A single-owner stall with a handful of items can manage with a notebook. An app becomes worth it when your product list, staff, or locations make manual records unreliable.",
+      },
+      {
+        question: "Is Mero Biz hard to learn?",
+        answer:
+          "It takes a few days to set up items and build a daily data-entry habit. Start with sales before adding inventory and expenses.",
+      },
+      {
+        question: "Can I move from a notebook or spreadsheet to Mero Biz?",
+        answer:
+          "Yes. Start fresh from today's sales and add your item list, then keep the old records as an archive.",
+      },
+    ],
+  },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
     slug: "christmas-business-tips-philippines",
     title: "Christmas Business Tips Philippines: 7 Ways to Prepare Your Business",
     date: "Dec 6, 2026",
