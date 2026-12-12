@@ -213,9 +213,134 @@ type BlogPost = {
 };
 
 export const posts: BlogPost[] = [
-  { author: "Sadiksha Rana", slug: "why-offline-first", title: "Why offline-first beats the cloud for small businesses", date: "Nov 20, 2026", excerpt: "Internet outages shouldn't stop your counter. Here's how local data keeps you fast and fee-free.", body: ["Most POS systems stop working the moment the internet drops. For a busy shop or restaurant, that means lost sales and angry queues.", "Mero Biz stores all financial, inventory and customer data locally on your device. Billing stays instant, and you never pay a monthly cloud database fee.", "When you do connect, features like IRD CBMS sync run in the background — your business never waits on the network."] },
-  { author: "Sadiksha Rana", slug: "nepal-vat-compliance", title: "Staying compliant with the Nepal VAT Act", date: "Nov 12, 2026", excerpt: "Annex 5 & 6 books, tax invoices, credit notes and BS/AD calendars — handled automatically.", body: ["Nepal's VAT rules require proper sales and purchase books, correctly formatted tax invoices, and credit notes.", "Mero Biz generates Annex 5 Sales and Annex 6 Purchase Books, Schedule 5 invoices and Schedule 7 credit notes, with a trailing 12-month VAT threshold meter.", "Dual Bikram Sambat and AD calendars mean your reports always match what the tax office expects."] },
-  { author: "Sadiksha Rana", slug: "one-app-six-industries", title: "One app, six industries", date: "Nov 3, 2026", excerpt: "From grocery to hotels to cooperatives — how Mero Biz adapts to the way you work.", body: ["Every business is different. A salon needs service timers; a hotel needs a room grid; a cooperative needs passbooks.", "Mero Biz ships six industry verticals in a single install, so you only see the tools your business needs.", "Growing into a new line of business? Switch on another vertical — no new software required."] },
+  {
+    author: "Sadiksha Rana",
+    slug: "why-offline-first",
+    title: "Why offline-first beats the cloud for small businesses",
+    date: "Nov 20, 2026",
+    excerpt: "Internet outages shouldn't stop your counter. Here's how local data keeps you fast and fee-free.",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "Most POS systems stop working the moment the internet drops. For a busy shop or restaurant, that means lost sales and angry queues.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz stores all financial, inventory and customer data locally on your device. Billing stays instant, and you never pay a monthly cloud database fee.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "When you do connect, features like IRD CBMS sync run in the background — your business never waits on the network. See ",
+          { text: "all Mero Biz features", href: "/features" },
+          " or compare ",
+          { text: "current plan options", href: "/pricing" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Related Guides" },
+      {
+        type: "paragraph",
+        content: [
+          "Learn ",
+          { text: "why Philippine business owners use Mero Biz", href: "/blog/why-use-mero-biz/" },
+          ", follow ",
+          { text: "7 practical small business management steps", href: "/blog/small-business-management-philippines/" },
+          ", or review ",
+          { text: "Nepal VAT compliance features", href: "/blog/nepal-vat-compliance/" },
+          ".",
+        ],
+      },
+    ],
+  },
+  {
+    author: "Sadiksha Rana",
+    slug: "nepal-vat-compliance",
+    title: "Staying compliant with the Nepal VAT Act",
+    date: "Nov 12, 2026",
+    excerpt: "Annex 5 & 6 books, tax invoices, credit notes and BS/AD calendars — handled automatically.",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "Nepal's VAT rules require proper sales and purchase books, correctly formatted tax invoices, and credit notes.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz generates Annex 5 Sales and Annex 6 Purchase Books, Schedule 5 invoices and Schedule 7 credit notes, with a trailing 12-month VAT threshold meter.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Dual Bikram Sambat and AD calendars mean your reports always match what the tax office expects. Browse the ",
+          { text: "Mero Biz feature list", href: "/features" },
+          " or see ",
+          { text: "plan pricing", href: "/pricing" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Related Guides" },
+      {
+        type: "paragraph",
+        content: [
+          "See ",
+          { text: "why Mero Biz is useful for an operating business", href: "/blog/why-use-mero-biz/" },
+          ", or learn ",
+          { text: "how offline-first software keeps a counter running", href: "/blog/why-offline-first/" },
+          ".",
+        ],
+      },
+    ],
+  },
+  {
+    author: "Sadiksha Rana",
+    slug: "one-app-six-industries",
+    title: "One app, six industries",
+    date: "Nov 3, 2026",
+    excerpt: "From grocery to hotels to cooperatives — how Mero Biz adapts to the way you work.",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          "Every business is different. A salon needs service timers; a hotel needs a room grid; a cooperative needs passbooks.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz ships six industry verticals in a single install, so you only see the tools your business needs.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Growing into a new line of business? Switch on another vertical — no new software required. Compare the ",
+          { text: "six industry features", href: "/features" },
+          " or read ",
+          { text: "why to use Mero Biz", href: "/blog/why-use-mero-biz/" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Related Guides" },
+      {
+        type: "paragraph",
+        content: [
+          "For Philippine store owners, start with ",
+          { text: "small business management in the Philippines", href: "/blog/small-business-management-philippines/" },
+          " or review ",
+          { text: "Mero Biz plans and pricing", href: "/pricing" },
+          ".",
+        ],
+      },
+    ],
+  },
   {
     author: "Hekbean",
     authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
@@ -314,9 +439,24 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content: [
-          "Notebooks and spreadsheets work at the start. They break when you add staff, more products, or a second branch: entries get lost, formulas break, and no one can check anything remotely. That's the point to use dedicated software. Mero Biz is built for Philippine business owners who already have a store or business and want to manage it in one place. Compare plans on the ",
+          "Notebooks and spreadsheets work at the start. They break when you add staff, more products, or a second branch: entries get lost, formulas break, and no one can check anything remotely. That's the point to use dedicated software. Read ",
+          { text: "why to use Mero Biz", href: "/blog/why-use-mero-biz/" },
+          ", built for Philippine business owners who already have a store or business and want to manage it in one place. Compare plans on the ",
           { text: "Mero Biz pricing page", href: "/pricing" },
           " before you decide.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Related Mero Biz Guides" },
+      {
+        type: "paragraph",
+        content: [
+          "For holiday preparation, read ",
+          { text: "Christmas business tips for Philippine small businesses", href: "/blog/christmas-business-tips-philippines/" },
+          ". If internet outages affect your counter, learn ",
+          { text: "why offline-first software matters", href: "/blog/why-offline-first/" },
+          ", or browse ",
+          { text: "Mero Biz features", href: "/features" },
+          ".",
         ],
       },
       { type: "heading", level: 2, text: "Key Takeaways" },
@@ -443,7 +583,9 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content: [
-          "Mero Biz brings sales, inventory, expenses, customer records, and POS billing into one offline-first business system. It is built for existing Philippine businesses that want reliable daily records without depending on a constant internet connection.",
+          "Mero Biz brings sales, inventory, expenses, customer records, and POS billing into one ",
+          { text: "offline-first business system", href: "/blog/why-offline-first/" },
+          ". It is built for existing Philippine businesses that want reliable daily records without depending on a constant internet connection.",
         ],
       },
       { type: "heading", level: 2, text: "Why Should a Philippine Business Start Using Mero Biz?" },
@@ -471,13 +613,19 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content:
-          ["Mero Biz is offline-first, with financial, inventory, and customer data stored on your device. That keeps billing and reports usable during internet outages and helps avoid lost sales at the counter."],
+          [
+            "Mero Biz is offline-first, with financial, inventory, and customer data stored on your device. That keeps billing and reports usable during internet outages and helps avoid lost sales at the counter. Read ",
+            { text: "why offline-first beats the cloud", href: "/blog/why-offline-first/" },
+            ".",
+          ],
       },
       { type: "heading", level: 3, text: "5. Pricing Is Built for Philippine Owners" },
       {
         type: "paragraph",
         content: [
-          "Mero Biz shows prices in Philippine pesos for Philippine users and offers plans from 3 months up to 5 years, so you can start with a shorter term and commit longer after it proves useful.",
+          "Mero Biz shows prices in Philippine pesos for Philippine users and offers plans from 3 months up to 5 years, so you can start with a shorter term and commit longer after it proves useful. ",
+          { text: "Compare Mero Biz plans and pricing", href: "/pricing" },
+          " for the current terms.",
         ],
       },
       { type: "heading", level: 2, text: "Mero Biz Strengths" },
@@ -519,6 +667,16 @@ export const posts: BlogPost[] = [
             "Add your business details and your main items.",
             "Record daily sales for one week, then add stock and expense tracking.",
           ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Need a complete setup checklist? Follow ",
+          { text: "7 practical small business management steps", href: "/blog/small-business-management-philippines/" },
+          ", then prepare for busy periods with ",
+          { text: "Christmas business tips for Philippine stores", href: "/blog/christmas-business-tips-philippines/" },
+          ".",
+        ],
       },
       { type: "heading", level: 2, text: "Key Takeaways" },
       {
@@ -718,6 +876,19 @@ export const posts: BlogPost[] = [
         type: "paragraph",
         content: [
           "After the rush, compare your total sales, expenses, and profit against last month. Note your best items, your slowest days, and what you'd do differently. This review is the basis for your 2027 plan.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Turn Daily Records Into a Repeatable System" },
+      {
+        type: "paragraph",
+        content: [
+          "Holiday planning is easier when it follows a year-round record-keeping habit. Use ",
+          { text: "7 practical small business management steps", href: "/blog/small-business-management-philippines/" },
+          " to separate money, track stock, and review profit. You can also see ",
+          { text: "why Mero Biz may fit an existing Philippine business", href: "/blog/why-use-mero-biz/" },
+          " or compare ",
+          { text: "Mero Biz features", href: "/features" },
+          ".",
         ],
       },
       { type: "heading", level: 2, text: "What Mero Biz Can Do for Your Business This Christmas" },
