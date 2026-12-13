@@ -7,6 +7,7 @@ import {
   PLAY_URL,
   STORE_URL,
   faqs,
+  posts,
   postsNewestFirst,
 } from "@/components/site";
 
@@ -45,5 +46,18 @@ describe("Download links", () => {
     const dates = postsNewestFirst.map(({ date }) => Date.parse(date));
 
     expect(dates).toEqual([...dates].sort((first, second) => second - first));
+  });
+
+  it("includes the notebook, spreadsheet, and business app guide", () => {
+    const post = posts.find(({ slug }) => slug === "notebook-vs-excel-vs-business-app");
+
+    expect(post).toBeDefined();
+    expect(post?.content).toContainEqual(
+      expect.objectContaining({
+        type: "table",
+        headers: ["Factor", "Notebook", "Excel / Google Sheets", "Business App"],
+      }),
+    );
+    expect(post?.faqs).toHaveLength(5);
   });
 });

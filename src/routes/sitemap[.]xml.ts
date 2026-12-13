@@ -33,8 +33,8 @@ export function createSitemap() {
         `  <url>\n    <loc>${escapeXml(`${siteOrigin}${path}`)}</loc>\n  </url>`,
     ),
     ...posts.map(
-      ({ slug, date }) => {
-        const lastMod = formatLastMod(date);
+      ({ slug, date, dateModified }) => {
+        const lastMod = formatLastMod(dateModified ?? date);
         return `  <url>\n    <loc>${escapeXml(`${siteOrigin}/blog/${encodeURIComponent(slug)}/`)}</loc>${lastMod ? `\n    <lastmod>${lastMod}</lastmod>` : ""}\n  </url>`;
       },
     ),

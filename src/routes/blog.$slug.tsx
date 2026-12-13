@@ -54,6 +54,14 @@ export const Route = createFileRoute("/blog/$slug")({
               headline: loaderData.title,
               description: loaderData.excerpt,
               datePublished: new Date(loaderData.date).toISOString().slice(0, 10),
+              ...(loaderData.dateModified
+                ? {
+                    dateModified: new Date(loaderData.dateModified)
+                      .toISOString()
+                      .slice(0, 10),
+                  }
+                : {}),
+              ...(loaderData.inLanguage ? { inLanguage: loaderData.inLanguage } : {}),
               ...(loaderData.image
                 ? { image: `https://merobiz.online${loaderData.image.src}` }
                 : {}),
@@ -61,6 +69,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 "@type": "Person",
                 name: loaderData.author,
                 url: loaderData.authorUrl ?? "/about",
+                ...(loaderData.authorUrl ? { sameAs: loaderData.authorUrl } : {}),
               },
               publisher: { "@type": "Organization", name: "Mero Biz" },
             }),
@@ -176,6 +185,40 @@ function BlogContent({ blocks }: { blocks: BlogContentBlock[] }) {
             >
               {block.items.map((item) => <li key={item}>{item}</li>)}
             </List>
+          );
+        } else if (block.type === "table") {
+          content = (
+            <div key={index} className="overflow-x-auto">
+              <table className="min-w-full border-collapse text-base">
+                <thead>
+                  <tr>
+                    {block.headers.map((header) => (
+                      <th
+                        key={header}
+                        scope="col"
+                        className="border border-border bg-muted px-4 py-3 text-left font-semibold"
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>
+                      {row.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className="border border-border px-4 py-3 align-top"
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         } else {
           content = <hr key={index} className="border-border" />;

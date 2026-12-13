@@ -194,6 +194,7 @@ export type BlogContentBlock =
   | { type: "paragraph"; content: BlogContentPart[] }
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "rule" };
 
 type BlogFaq = { question: string; answer: string };
@@ -209,6 +210,8 @@ type BlogPost = {
   faqs?: BlogFaq[];
   authorUrl?: string;
   authorDescription?: string;
+  dateModified?: string;
+  inLanguage?: string;
   image?: { src: string; alt: string; photoUrl: string; credit: string };
 };
 
@@ -1025,6 +1028,292 @@ export const posts: BlogPost[] = [
         question: "Should I run Christmas discounts?",
         answer:
           "Only after you compute your margin. A discount that cuts profit to zero means more sales but no gain. Test a bundle or a small discount on selected items first.",
+      },
+    ],
+  },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
+    slug: "notebook-vs-excel-vs-business-app",
+    title: "Notebook vs Excel vs Business App: What Works for a Small Store?",
+    date: "Dec 13, 2026",
+    dateModified: "Dec 13, 2026",
+    inLanguage: "en-PH",
+    excerpt:
+      "Notebook, Excel, or business app? Compare cost, speed, and risk for Philippine small stores, and learn when it's time to switch. Includes a quick checklist.",
+    content: [
+      { type: "heading", level: 2, text: "Quick Answer" },
+      {
+        type: "paragraph",
+        content: [
+          "A notebook works for a tiny stall with a few items. Excel or Google Sheets works for one careful owner with a moderate product list. A business app works best once you have staff, many items, or more than one location. The right choice depends on how many things you track and how many people touch the records, not on which tool sounds more modern.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Why This Choice Matters for Philippine Small Stores",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Most small stores in the Philippines start with a notebook, and that is fine. The problem is not the tool. The problem is staying with it after the business outgrows it, when missed entries start costing real pesos. Here is how each option compares.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Option 1: The Notebook" },
+      { type: "heading", level: 3, text: "Strengths" },
+      {
+        type: "list",
+        items: [
+          "Costs almost nothing and needs no internet or electricity.",
+          "Zero learning curve. Everyone can use it on day one.",
+          "Good for building the habit of writing down every sale.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Weaknesses" },
+      {
+        type: "list",
+        items: [
+          "Adding up totals by hand is slow and easy to get wrong.",
+          "One lost or wet notebook means lost records.",
+          "You can't check it away from the store, and it's hard to share with a partner or staff.",
+          'Finding "what sold best last month?" means flipping through pages.',
+        ],
+      },
+      {
+        type: "paragraph",
+        content: ["Best for: a single-owner stall with a few items."],
+      },
+      { type: "heading", level: 2, text: "Option 2: Excel or Google Sheets" },
+      { type: "heading", level: 3, text: "Strengths" },
+      {
+        type: "list",
+        items: [
+          "Free or low cost, and flexible. You can build exactly the columns you want.",
+          "Formulas do the adding for you.",
+          "Google Sheets can be opened on a phone and shared.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Weaknesses" },
+      {
+        type: "list",
+        items: [
+          "One wrong formula or deleted cell can quietly ruin your totals.",
+          "You must design and maintain the sheet yourself, which takes time and skill.",
+          "Several people editing the same file leads to mix-ups and overwritten entries.",
+          "Stock does not update itself when you make a sale unless you build that logic.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Best for: one organized owner with a moderate item list who is comfortable with spreadsheets.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Option 3: A Business App" },
+      { type: "heading", level: 3, text: "Strengths" },
+      {
+        type: "list",
+        items: [
+          "Sales, stock, and expenses live in one place instead of three.",
+          "Less manual computing means fewer arithmetic mistakes.",
+          "Multiple people can enter data without overwriting each other.",
+          "Reports are available in minutes, not an evening of adding.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Weaknesses" },
+      {
+        type: "list",
+        items: [
+          "It usually costs a subscription fee.",
+          "It takes a few days to set up your items and learn the screens.",
+          "It only helps if someone enters the data daily.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: ["Best for: stores with staff, many items, or more than one location."],
+      },
+      { type: "heading", level: 2, text: "Side-by-Side Comparison" },
+      {
+        type: "table",
+        headers: ["Factor", "Notebook", "Excel / Google Sheets", "Business App"],
+        rows: [
+          ["Cost", "Almost free", "Free to low", "Subscription"],
+          ["Setup time", "None", "Hours to days", "A few days"],
+          ["Risk of math errors", "High", "Medium", "Lower"],
+          ["Works for several staff", "Poor", "Fair", "Good"],
+          ["Check from anywhere", "No", "If online", "Yes, if the app is online"],
+          ["Quick reports", "Slow", "If you build them", "Faster"],
+          ["Best for", "Tiny stalls", "One organized owner", "Growing stores"],
+        ],
+      },
+      { type: "heading", level: 2, text: 'The Hidden Cost of "Free"' },
+      {
+        type: "paragraph",
+        content: [
+          'A notebook and a spreadsheet cost little in pesos, but they cost time and accuracy. Here is an illustration. If a busy store misses or mis-adds just ₱200 a day, that is ₱6,000 a month, more than many people spend on a software plan. This is an example, not a statistic, so count your own: how many entries do you miss or fix each week?',
+        ],
+      },
+      { type: "heading", level: 2, text: "5 Signs It's Time to Switch" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "You can't say how much you earned this week without an hour of adding.",
+          "You've run out of an item you thought was in stock.",
+          "Staff enter sales and the numbers don't match the cash.",
+          "You have more than one branch or sales channel.",
+          "You avoid checking your numbers because it's too much work.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: ["If three or more apply, you have likely outgrown your current tool."],
+      },
+      { type: "heading", level: 2, text: "How to Switch Without Losing Your Records" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Pick a clean start date, such as the first day of the month.",
+          "Keep your old notebook or sheet as an archive. You don't need to retype everything.",
+          "Enter your item list and current stock once.",
+          "Record only daily sales for the first week. Add expenses and stock tracking after.",
+          "Compare against your old method for the first week to catch mistakes.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Where Mero Biz Fits" },
+      {
+        type: "paragraph",
+        content: [
+          "Mero Biz is a business management app built for Philippine business owners who already have a store or business. It offers plans from 3 months to 5 years in Philippine pesos, so you can test it before committing long term. Its POS billing records counter sales, while its inventory tools include barcode scanning, batch tracking, and expiry protection. Because it is offline-first, billing and reports remain available without an internet connection.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "If you are still at the notebook stage and your store is small, keep the notebook. When the signs above start to appear, that is the time to switch.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Not Sure Which One You Need?" },
+      {
+        type: "paragraph",
+        content: [
+          "See how Mero Biz plans work and decide when the time is right for your store: ",
+          { text: "View Mero Biz Plans and Pricing", href: "/pricing" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items: [
+          "A notebook works for tiny stalls. Excel works for one organized owner. An app works for growing stores.",
+          'The cost of "free" tools is time and unnoticed mistakes.',
+          "Switch when you have staff, many items, or multiple branches.",
+          "Move with a clean start date and keep the old records as an archive.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      {
+        type: "heading",
+        level: 3,
+        text: "Is Excel good enough for a small business?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Yes, for one owner with a modest product list and the habit of keeping the file updated. It becomes risky when several people edit it, when formulas break, or when you need to check numbers away from your computer.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "When should I switch from a notebook to an app?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Switch when you have staff, many items, more than one location, or when you can no longer answer 'how much did we earn this week?' in a few minutes.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "What is the cheapest way to track sales for a small store?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "A notebook is the cheapest in money, and a free spreadsheet is cheap and more flexible. The real cost is your time and the mistakes that go unnoticed, so count those too.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "Can I use a notebook and an app together?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Yes, during the move. Keep the notebook as an archive of past records and start recording new sales in the app from a clear start date.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        text: "What should I record every day in my store?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Record total sales, what sold, what you bought or spent, and any utang given or collected. Add a stock check for fast-moving items.",
+        ],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content: [
+          "Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including ",
+          { text: "Mero Biz", href: "/" },
+          ". Connect on ",
+          {
+            text: "LinkedIn",
+            href: "https://www.linkedin.com/in/ajep-aguirre/",
+            external: true,
+          },
+          ".",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Excel good enough for a small business?",
+        answer:
+          "Yes, for one owner with a modest product list and the habit of keeping the file updated. It becomes risky when several people edit it, when formulas break, or when you need to check numbers away from your computer.",
+      },
+      {
+        question: "When should I switch from a notebook to an app?",
+        answer:
+          "Switch when you have staff, many items, more than one location, or when you can no longer answer 'how much did we earn this week?' in a few minutes.",
+      },
+      {
+        question: "What is the cheapest way to track sales for a small store?",
+        answer:
+          "A notebook is the cheapest in money, and a free spreadsheet is cheap and more flexible. The real cost is your time and the mistakes that go unnoticed, so count those too.",
+      },
+      {
+        question: "Can I use a notebook and an app together?",
+        answer:
+          "Yes, during the move. Keep the notebook as an archive of past records and start recording new sales in the app from a clear start date.",
+      },
+      {
+        question: "What should I record every day in my store?",
+        answer:
+          "Record total sales, what sold, what you bought or spent, and any utang given or collected. Add a stock check for fast-moving items.",
       },
     ],
   },
