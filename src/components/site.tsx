@@ -1042,6 +1042,12 @@ export const posts: BlogPost[] = [
     inLanguage: "en-PH",
     excerpt:
       "Notebook, Excel, or business app? Compare cost, speed, and risk for Philippine small stores, and learn when it's time to switch. Includes a quick checklist.",
+    image: {
+      src: "/images/blog-notebook-vs-excel.jpg",
+      alt: "A laptop, notebook, and financial charts arranged on a workspace.",
+      photoUrl: "https://www.pexels.com/photo/white-printer-paper-on-brown-table-8062366/",
+      credit: "Nataliya Vaitkevich",
+    },
     content: [
       { type: "heading", level: 2, text: "Quick Answer" },
       {

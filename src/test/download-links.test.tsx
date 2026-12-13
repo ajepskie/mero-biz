@@ -52,6 +52,10 @@ describe("Download links", () => {
     const post = posts.find(({ slug }) => slug === "notebook-vs-excel-vs-business-app");
 
     expect(post).toBeDefined();
+    expect(post?.image).toMatchObject({
+      src: "/images/blog-notebook-vs-excel.jpg",
+      photoUrl: expect.stringContaining("pexels.com"),
+    });
     expect(post?.content).toContainEqual(
       expect.objectContaining({
         type: "table",
