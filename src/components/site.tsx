@@ -174,6 +174,9 @@ export function Footer() {
             })}
           </ul>
         </div>
+        <a href="/privacy" className="hover:text-foreground">
+          Privacy Policy
+        </a>
       </div>
     </footer>
   );

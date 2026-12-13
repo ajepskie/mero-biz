@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { posts } from "@/components/site";
 
 const siteOrigin = "https://merobiz.online";
-const staticPaths = ["/", "/features", "/pricing", "/blog", "/faq", "/about", "/contact"];
+const staticPaths = ["/", "/features", "/pricing", "/blog", "/faq", "/about", "/contact", "/privacy"];
 
 function escapeXml(value: string) {
   return value.replace(/[<>&"']/g, (character) => {

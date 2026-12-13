@@ -42,6 +42,15 @@ describe("Download links", () => {
     expect(screen.getByText("TikTok").closest("a")).toBeNull();
   });
 
+  it("links to the privacy policy from the footer", () => {
+    render(<Footer />);
+
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
+  });
+
   it("orders blog posts from newest to oldest", () => {
     const dates = postsNewestFirst.map(({ date }) => Date.parse(date));
 
