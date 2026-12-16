@@ -1,48 +1,128 @@
 export type PricingMarket = "NP" | "PH";
 
-export type PricingPlan = {
-  term: string;
-  price: string;
-  perMonth: string;
-  discount: string;
-  savings: string;
-  featured?: boolean;
+export const pricingTiers = ["Basic", "Professional", "Premium"] as const;
+export type PricingTier = (typeof pricingTiers)[number];
+
+export const pricingTerms = [3, 6, 12] as const;
+export type PricingTerm = (typeof pricingTerms)[number];
+
+export const pricingPrices: Record<PricingMarket, Record<PricingTier, number | null>> = {
+  NP: { Basic: null, Professional: 16650, Premium: null },
+  PH: { Basic: 3000, Professional: 5750, Premium: 7500 },
 };
 
-export const pricingPlans: Record<PricingMarket, PricingPlan[]> = {
-  NP: [
-    { term: "3 months", price: "5,275", perMonth: "1,758", discount: "5% off", savings: "275" },
-    { term: "6 months", price: "9,450", perMonth: "1,575", discount: "15% off", savings: "1,650" },
-    {
-      term: "1 year",
-      price: "16,650",
-      perMonth: "1,388",
-      discount: "25% off",
-      savings: "5,550",
-      featured: true,
-    },
-    { term: "2 years", price: "28,850", perMonth: "1,202", discount: "35% off", savings: "15,550" },
-    { term: "3 years", price: "38,650", perMonth: "1,074", discount: "42% off", savings: "27,950" },
-    { term: "4 years", price: "46,150", perMonth: "962", discount: "48% off", savings: "42,650" },
-    { term: "5 years", price: "49,950", perMonth: "833", discount: "55% off", savings: "61,050" },
-  ],
-  PH: [
-    { term: "3 months", price: "2,250", perMonth: "750", discount: "0%", savings: "n/a" },
-    { term: "6 months", price: "4,200", perMonth: "700", discount: "7% off", savings: "300" },
-    {
-      term: "1 year",
-      price: "7,500",
-      perMonth: "625",
-      discount: "17% off",
-      savings: "1,500",
-      featured: true,
-    },
-    { term: "2 years", price: "13,500", perMonth: "563", discount: "25% off", savings: "4,500" },
-    { term: "3 years", price: "18,900", perMonth: "525", discount: "30% off", savings: "8,100" },
-    { term: "4 years", price: "23,400", perMonth: "488", discount: "35% off", savings: "12,600" },
-    { term: "5 years", price: "27,000", perMonth: "450", discount: "40% off", savings: "18,000" },
-  ],
+export const pricingTermDiscounts: Record<PricingTerm, number> = {
+  3: 10,
+  6: 15,
+  12: 0,
 };
+
+export function getPricingPrice(
+  market: PricingMarket,
+  tier: PricingTier,
+  months: PricingTerm,
+): number | null {
+  const annualPrice = pricingPrices[market][tier];
+  if (annualPrice === null) return null;
+
+  return Math.round((annualPrice * months * (100 - pricingTermDiscounts[months])) / 1200);
+}
+
+export const pricingFeatures: {
+  name: string;
+  Basic: string;
+  Professional: string;
+  Premium: string;
+}[] = [
+  {
+    name: "Business Branches",
+    Basic: "1 Branch",
+    Professional: "Up to 3 Branches",
+    Premium: "Unlimited",
+  },
+  { name: "Staff Logins & Role Permissions", Basic: "No", Professional: "Yes", Premium: "Yes" },
+  {
+    name: "POS Billing, Thermal/A4 Print & Reprint",
+    Basic: "Yes",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Inventory, Batches, Expiry & Purchases",
+    Basic: "Yes",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Khata (Parties), Expenses, Income & Day Book",
+    Basic: "Yes",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Standard P&L, Ledger Reports & .mbz Backups",
+    Basic: "Yes",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  { name: "Basic Offline AI Shortcuts", Basic: "Yes", Professional: "Yes", Premium: "Yes" },
+  {
+    name: "Restaurant (Tables / KOT / KDS / Delivery)",
+    Basic: "No",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Salon (Appointments / Floor / Stylists)",
+    Basic: "No",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  { name: "Hotel PMS & Wholesale Dispatch", Basic: "No", Professional: "Yes", Premium: "Yes" },
+  {
+    name: "Google Drive Cloud Sync & P2P Wi-Fi Sync",
+    Basic: "No",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Barcode Generator & Wireless Scanner",
+    Basic: "No",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Tax Compliance (Nepal CBMS / PH BIR EIS)",
+    Basic: "No",
+    Professional: "Yes",
+    Premium: "Yes",
+  },
+  {
+    name: "Mero AI Cloud Live Copilot (Voice Automation)",
+    Basic: "No",
+    Professional: "No",
+    Premium: "Yes",
+  },
+  {
+    name: "Restaurant Customer Self-Ordering Kiosk",
+    Basic: "No",
+    Professional: "No",
+    Premium: "Yes",
+  },
+  {
+    name: "Salon Online Web Booking Portal Sync",
+    Basic: "No",
+    Professional: "No",
+    Premium: "Yes",
+  },
+  {
+    name: "Cooperative Suite (Savings, EMI Loans, Collector)",
+    Basic: "No",
+    Professional: "No",
+    Premium: "Yes",
+  },
+  { name: "Priority Support", Basic: "No", Professional: "No", Premium: "Yes" },
+];
 
 export const pricingWhatsappUrls: Record<PricingMarket, string> = {
   NP: "https://wa.me/971543810741",

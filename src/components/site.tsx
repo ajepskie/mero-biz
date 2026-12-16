@@ -629,9 +629,9 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content: [
-          "Mero Biz shows prices in Philippine pesos for Philippine users and offers plans from 3 months up to 5 years, so you can start with a shorter term and commit longer after it proves useful. ",
+          "Mero Biz offers Basic, Professional, and Premium plans for 3 months, 6 months, or one year. Select a plan and term to view its price. ",
           { text: "Compare Mero Biz plans and pricing", href: "/pricing" },
-          " for the current terms.",
+          " for current pricing.",
         ],
       },
       { type: "heading", level: 2, text: "Mero Biz Strengths" },
@@ -639,7 +639,7 @@ export const posts: BlogPost[] = [
         type: "list",
         items:
           [
-            "Flexible plan lengths: choose from 3 months up to 5 years.",
+            "Flexible terms: choose 3 months, 6 months, or one year.",
             "Pesos for Philippine users: no currency guesswork when you budget.",
             "Built for existing businesses: sales, stock, expenses, and customer records can live in one place.",
             "Fast counter operations: POS billing works with the offline-first system.",
@@ -712,7 +712,7 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content:
-          ["Mero Biz offers plans from 3 months up to 5 years, priced in Philippine pesos for Philippine users. Check the Mero Biz pricing page for current prices."],
+          ["Mero Biz offers Basic, Professional, and Premium plans for 3 months, 6 months, or one year. Check the pricing page to compare features and view current prices."],
       },
       { type: "heading", level: 3, text: "Do I really need a business app for a small store?" },
       {
@@ -754,7 +754,7 @@ export const posts: BlogPost[] = [
       {
         question: "How much does Mero Biz cost?",
         answer:
-          "Mero Biz offers plans from 3 months up to 5 years, priced in Philippine pesos for Philippine users. Check the pricing page for current prices.",
+          "Mero Biz offers Basic, Professional, and Premium plans for 3 months, 6 months, or one year. Check the pricing page to compare features and view current prices.",
       },
       {
         question: "Do I really need a business app for a small store?",
@@ -1197,7 +1197,7 @@ export const posts: BlogPost[] = [
       {
         type: "paragraph",
         content: [
-          "Mero Biz is a business management app built for Philippine business owners who already have a store or business. It offers plans from 3 months to 5 years in Philippine pesos, so you can test it before committing long term. Its POS billing records counter sales, while its inventory tools include barcode scanning, batch tracking, and expiry protection. Because it is offline-first, billing and reports remain available without an internet connection.",
+          "Mero Biz is a business management app built for Philippine business owners who already have a store or business. It offers Basic, Professional, and Premium plans for 3 months, 6 months, or one year. Its POS billing records counter sales, while its inventory tools include barcode scanning, batch tracking, and expiry protection. Because it is offline-first, billing and reports remain available without an internet connection.",
         ],
       },
       {
