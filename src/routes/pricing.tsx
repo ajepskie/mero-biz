@@ -88,17 +88,20 @@ function Pricing() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid items-stretch gap-6 min-[740px]:grid-cols-3">
         {pricingTiers.map((tier) => {
           const annualPrice = getPricingPrice(market, tier, 12);
+          const contactUrl = `${pricingWhatsappUrls[market]}?text=${encodeURIComponent(
+            `Hi, I'm interested in the ${tier} plan.`,
+          )}`;
 
           return (
             <article
               key={tier}
-              className="overflow-hidden rounded-3xl border bg-card shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+              className="flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div
-                className={`relative overflow-hidden bg-gradient-to-br ${pricingCardGradients[tier]} px-6 pb-7 pt-6 text-primary-foreground`}
+                className={`relative min-h-48 overflow-hidden bg-gradient-to-br ${pricingCardGradients[tier]} px-6 pb-7 pt-6 text-primary-foreground`}
               >
                 <div
                   aria-hidden="true"
@@ -115,7 +118,7 @@ function Pricing() {
                 </p>
               </div>
 
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 {annualPrice === null ? (
                   <p className="text-sm text-muted-foreground">
                     Contact our team for {tier} pricing.
@@ -141,7 +144,7 @@ function Pricing() {
                 )}
 
                 <h3 className="mt-6 font-semibold">Overview</h3>
-                <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
+                <ul className="mt-3 flex-1 space-y-3 text-sm text-muted-foreground">
                   {pricingHighlights[tier].map((highlight) => (
                     <li key={highlight} className="flex gap-2">
                       <span aria-hidden="true" className="font-bold text-primary">✓</span>
@@ -151,12 +154,12 @@ function Pricing() {
                 </ul>
 
                 <a
-                  href={pricingWhatsappUrls[market]}
+                  href={contactUrl}
                   target="_blank"
                   rel="noreferrer"
                   className={`mt-7 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r ${pricingCardGradients[tier]} px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110`}
                 >
-                  Contact sales about {tier}
+                  Choose {tier}
                 </a>
               </div>
             </article>
