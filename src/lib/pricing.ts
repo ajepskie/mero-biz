@@ -3,7 +3,7 @@ export type PricingMarket = "NP" | "PH";
 export const pricingTiers = ["Basic", "Professional", "Premium"] as const;
 export type PricingTier = (typeof pricingTiers)[number];
 
-export const pricingTerms = [12, 6, 3] as const;
+export const pricingTerms = [12, 6, 3, 1] as const;
 export type PricingTerm = (typeof pricingTerms)[number];
 
 export const pricingPrices: Record<
@@ -11,14 +11,14 @@ export const pricingPrices: Record<
   Record<PricingTier, Record<PricingTerm, number | null>>
 > = {
   NP: {
-    Basic: { 12: null, 6: null, 3: null },
-    Professional: { 12: 16650, 6: 7076, 3: 3746 },
-    Premium: { 12: null, 6: null, 3: null },
+    Basic: { 12: 1499, 6: null, 3: 499, 1: 199 },
+    Professional: { 12: 3499, 6: null, 3: 999, 1: 399 },
+    Premium: { 12: 5999, 6: null, 3: 1799, 1: 699 },
   },
   PH: {
-    Basic: { 12: 3000, 6: 1850, 3: 1000 },
-    Professional: { 12: 5000, 6: 3250, 3: 2000 },
-    Premium: { 12: 7500, 6: 4150, 3: 3000 },
+    Basic: { 12: 3000, 6: 1850, 3: 1000, 1: null },
+    Professional: { 12: 5000, 6: 3250, 3: 2000, 1: null },
+    Premium: { 12: 7500, 6: 4150, 3: 3000, 1: null },
   },
 };
 

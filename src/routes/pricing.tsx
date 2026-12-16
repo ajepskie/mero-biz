@@ -127,6 +127,7 @@ function Pricing() {
                   <dl className="space-y-3">
                     {pricingTerms.slice(1).map((months) => {
                       const price = getPricingPrice(market, tier, months);
+                      if (price === null) return null;
 
                       return (
                         <div

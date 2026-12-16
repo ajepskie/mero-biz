@@ -23,16 +23,16 @@ describe("pricing market detection", () => {
     expect(pricingWhatsappUrls.PH).toBe("https://wa.me/639974988958");
   });
 
-  it("uses the supplied prices and keeps unspecified Nepal tier prices unavailable", () => {
+  it("uses the supplied Nepal and Philippines prices", () => {
     expect(pricingPrices.NP).toEqual({
-      Basic: { 12: null, 6: null, 3: null },
-      Professional: { 12: 16650, 6: 7076, 3: 3746 },
-      Premium: { 12: null, 6: null, 3: null },
+      Basic: { 12: 1499, 6: null, 3: 499, 1: 199 },
+      Professional: { 12: 3499, 6: null, 3: 999, 1: 399 },
+      Premium: { 12: 5999, 6: null, 3: 1799, 1: 699 },
     });
     expect(pricingPrices.PH).toEqual({
-      Basic: { 12: 3000, 6: 1850, 3: 1000 },
-      Professional: { 12: 5000, 6: 3250, 3: 2000 },
-      Premium: { 12: 7500, 6: 4150, 3: 3000 },
+      Basic: { 12: 3000, 6: 1850, 3: 1000, 1: null },
+      Professional: { 12: 5000, 6: 3250, 3: 2000, 1: null },
+      Premium: { 12: 7500, 6: 4150, 3: 3000, 1: null },
     });
   });
 
@@ -46,6 +46,15 @@ describe("pricing market detection", () => {
     ["Premium", "PH", 12, 7500],
     ["Premium", "PH", 6, 4150],
     ["Premium", "PH", 3, 3000],
+    ["Basic", "NP", 12, 1499],
+    ["Basic", "NP", 3, 499],
+    ["Basic", "NP", 1, 199],
+    ["Professional", "NP", 12, 3499],
+    ["Professional", "NP", 3, 999],
+    ["Professional", "NP", 1, 399],
+    ["Premium", "NP", 12, 5999],
+    ["Premium", "NP", 3, 1799],
+    ["Premium", "NP", 1, 699],
   ] as const)(
     "returns the %s %s price for %s months",
     (tier, market, months, expected) => {
@@ -53,7 +62,8 @@ describe("pricing market detection", () => {
     },
   );
 
-  it("returns no price for tiers without configured pricing", () => {
-    expect(getPricingPrice("NP", "Basic", 12)).toBeNull();
+  it("returns no price for unavailable subscription terms", () => {
+    expect(getPricingPrice("NP", "Basic", 6)).toBeNull();
+    expect(getPricingPrice("PH", "Premium", 1)).toBeNull();
   });
 });
