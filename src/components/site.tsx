@@ -1326,6 +1326,288 @@ export const posts: BlogPost[] = [
       },
     ],
   },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
+    slug: "how-to-compute-profit-margin-philippines",
+    title: "How to Compute Profit Margin and Price Your Products",
+    date: "Dec 17, 2026",
+    dateModified: "Dec 17, 2026",
+    inLanguage: "en-PH",
+    excerpt:
+      "Learn how to compute profit margin in the Philippines, avoid the markup vs margin mix-up, and price your products with clear peso examples.",
+    content: [
+      { type: "heading", level: 2, text: "Quick Answer" },
+      {
+        type: "paragraph",
+        content: [
+          "To compute profit margin, subtract your cost from your selling price, then divide by the selling price. Example: an item that costs ₱80 and sells for ₱100 earns ₱20, which is a 20% margin. To price a product, add up your full cost per item first, then choose the margin you need.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Why Pricing Is Where Most Small Stores Lose Money" },
+      {
+        type: "paragraph",
+        content: [
+          "Many Philippine owners price by copying a neighbor or by adding whatever feels right. That works until costs rise, a promo starts, or a delivery fee appears. The fix is simple arithmetic that you can do with a calculator. All peso figures in this post are made-up examples, so use your own costs.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Markup vs Margin: The Most Common Mix-Up" },
+      {
+        type: "paragraph",
+        content: ["These two sound alike but give different numbers for the same sale."],
+      },
+      {
+        type: "table",
+        headers: ["Measure", "Formula", "Example: cost ₱80, price ₱100"],
+        rows: [
+          ["Profit", "Price - Cost", "₱20"],
+          ["Markup", "Profit ÷ Cost", "₱20 ÷ ₱80 = 25%"],
+          ["Margin", "Profit ÷ Price", "₱20 ÷ ₱100 = 20%"],
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "If you want a 30% margin but add a 30% markup to an ₱80 item, you price it at ₱104. Your real margin is only about 23% (₱24 ÷ ₱104). You earn less than you planned.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Three Worked Examples in Pesos" },
+      { type: "heading", level: 3, text: "Example 1: A Resold Item" },
+      {
+        type: "paragraph",
+        content: ["You buy a product for ₱80 and sell it for ₱100."],
+      },
+      {
+        type: "list",
+        items: ["Profit: ₱100 - ₱80 = ₱20", "Margin: ₱20 ÷ ₱100 = 20%"],
+      },
+      { type: "heading", level: 3, text: "Example 2: A Food or Drink Item" },
+      {
+        type: "paragraph",
+        content: [
+          "A milk tea costs ₱30 in ingredients and ₱8 in cup, lid, and straw, so ₱38 in total. You sell it for ₱80.",
+        ],
+      },
+      {
+        type: "list",
+        items: ["Profit: ₱80 - ₱38 = ₱42", "Margin: ₱42 ÷ ₱80 = 52.5%"],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "That looks large, but it ignores rent, electricity, and your labor.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Example 3: A Bundle" },
+      {
+        type: "paragraph",
+        content: [
+          "Three items each cost ₱50 and sell for ₱70 separately (₱210 total). You offer all three for ₱190.",
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          "Selling separately: profit ₱60, margin ₱60 ÷ ₱210 = 28.6%",
+          "As a bundle: profit ₱40, margin ₱40 ÷ ₱190 = 21.1%",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "The bundle may bring in more customers, but you earn ₱20 less per sale. Decide whether the extra volume makes up for it.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Costs Owners Forget" },
+      {
+        type: "paragraph",
+        content: ["A price based only on what you paid the supplier is too low. Add these before you set a price:"],
+      },
+      {
+        type: "list",
+        items: [
+          "Packaging: bags, boxes, tape, labels.",
+          "Delivery and transport: bringing stock in and sending orders out.",
+          "Platform and payment fees: marketplace, e-wallet, or card fees.",
+          "Wastage and spoilage: expired, damaged, or lost items.",
+          "A share of fixed costs: rent, electricity, internet, wages, and your own pay.",
+        ],
+      },
+      { type: "heading", level: 2, text: "A Simple Check: Is My Price Too Low?" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "List your direct cost per item (₱80 in our first example).",
+          "Add your monthly fixed costs, such as ₱15,000.",
+          "Estimate monthly sales, such as 1,500 items.",
+          "Divide: ₱15,000 ÷ 1,500 = ₱10 per item.",
+          "Your true cost is ₱80 + ₱10 = ₱90.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "At a price of ₱100, you earn ₱10 per item, a 10% margin, not the 20% you thought. If sales drop, that ₱10 shrinks fast.",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Pricing Formula" },
+      {
+        type: "paragraph",
+        content: ["Price = Cost ÷ (1 - desired margin)"],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Example: your true cost is ₱80 and you want a 30% margin. ₱80 ÷ 0.70 = ₱114.29. Round up to ₱115. Check: (₱115 - ₱80) ÷ ₱115 = 30.4%.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Then compare the result with competitors. If you are far above them, look for ways to cut costs before cutting your price.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How Discounts Eat Your Profit" },
+      {
+        type: "paragraph",
+        content: [
+          "This table uses an item that costs ₱80 and sells for ₱100, giving a 20% margin.",
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Discount", "New price", "Profit per item", "New margin", "Profit lost"],
+        rows: [
+          ["None", "₱100", "₱20", "20.0%", "0%"],
+          ["5%", "₱95", "₱15", "15.8%", "25%"],
+          ["10%", "₱90", "₱10", "11.1%", "50%"],
+          ["15%", "₱85", "₱5", "5.9%", "75%"],
+          ["20%", "₱80", "₱0", "0%", "100%"],
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "A 10% discount halves your profit per item, so you must sell twice as many to earn the same total. A 20% discount means selling at cost. Run this math before any sale. See our guide to ",
+          {
+            text: "Christmas business tips for the Philippines",
+            href: "/blog/christmas-business-tips-philippines",
+          },
+          " for how to plan promos.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Where Mero Biz Fits" },
+      {
+        type: "paragraph",
+        content: [
+          "Computing margin by hand works for a few items. With many products, changing costs, and running discounts, the numbers get hard to keep current. Mero Biz helps Philippine business owners record purchases, maintain inventory costs, process POS sales, track expenses, and review profit reports in one place.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Still using a notebook or spreadsheet? Read ",
+          {
+            text: "Notebook vs Excel vs Business App",
+            href: "/blog/notebook-vs-excel-vs-business-app",
+          },
+          " to see which tool fits your store.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Know Your Real Profit Before You Set Your Next Price" },
+      {
+        type: "paragraph",
+        content: [
+          "See how Mero Biz can help you keep your costs and sales in one place. ",
+          { text: "View Mero Biz plans and pricing", href: "/pricing" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items: [
+          "Margin = (price - cost) ÷ price. Markup = (price - cost) ÷ cost.",
+          "Price from your full cost, including packaging, fees, wastage, and fixed expenses.",
+          "Use price = cost ÷ (1 - desired margin) to set a price from the margin you want.",
+          "A 10% discount can cut profit per item in half.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      { type: "heading", level: 3, text: "What is the formula for profit margin?" },
+      {
+        type: "paragraph",
+        content: [
+          "Profit margin = (selling price - cost) ÷ selling price, then multiplied by 100. If an item costs ₱80 and sells for ₱100, the profit is ₱20 and the margin is 20%.",
+        ],
+      },
+      { type: "heading", level: 3, text: "What is the difference between markup and margin?" },
+      {
+        type: "paragraph",
+        content: [
+          "Markup is profit divided by cost. Margin is profit divided by selling price. The same ₱80 item sold at ₱100 has a 25% markup but a 20% margin.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How do I price a product I resell?" },
+      {
+        type: "paragraph",
+        content: [
+          "Add packaging, delivery, fees, wastage, and a share of monthly expenses to the supplier cost. Decide on a margin, then use price = cost ÷ (1 - margin).",
+        ],
+      },
+      { type: "heading", level: 3, text: "How much profit margin should a small store aim for?" },
+      {
+        type: "paragraph",
+        content: [
+          "It depends on the products, rent, labor, and competition. Fast-moving goods usually earn thinner margins than specialty items. Compute real costs, then set a margin that covers them and leaves profit.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How do discounts affect my profit?" },
+      {
+        type: "paragraph",
+        content: [
+          "Discounts cut profit faster than many owners expect. On an item with a 20% margin, a 10% discount cuts profit per item in half, so you must sell about twice as many to earn the same profit.",
+        ],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content: [
+          "Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including Mero Biz.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the formula for profit margin?",
+        answer:
+          "Profit margin = (selling price - cost) divided by selling price, then multiplied by 100. For example, if an item costs ₱80 and sells for ₱100, the profit is ₱20 and the margin is 20%.",
+      },
+      {
+        question: "What is the difference between markup and margin?",
+        answer:
+          "Markup is profit divided by cost. Margin is profit divided by selling price. On the same sale, markup is always the larger number. A ₱80 item sold at ₱100 has a 25% markup but a 20% margin.",
+      },
+      {
+        question: "How do I price a product I resell?",
+        answer:
+          "Add your full cost per item, including packaging, delivery, fees, wastage, and a share of monthly expenses. Decide the margin you want, then use: price = cost divided by (1 minus the margin).",
+      },
+      {
+        question: "How much profit margin should a small store aim for?",
+        answer:
+          "It depends on your products, rent, labor, and competition. Fast-moving goods usually earn thinner margins than specialty items. Compute your real costs first, then set a margin that covers them and leaves profit.",
+      },
+      {
+        question: "How do discounts affect my profit?",
+        answer:
+          "Discounts cut profit faster than many owners expect. On an item with a 20% margin, a 10% discount cuts profit per item in half, so you must sell about twice as many to earn the same profit.",
+      },
+    ],
+  },
 ];
 
 export const postsNewestFirst = [...posts].sort(

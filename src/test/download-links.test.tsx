@@ -73,4 +73,21 @@ describe("Download links", () => {
     );
     expect(post?.faqs).toHaveLength(5);
   });
+
+  it("includes the profit margin and product pricing guide", () => {
+    const post = posts.find(
+      ({ slug }) => slug === "how-to-compute-profit-margin-philippines",
+    );
+
+    expect(post).toBeDefined();
+    expect(post?.date).toBe("Dec 17, 2026");
+    expect(post?.inLanguage).toBe("en-PH");
+    expect(post?.faqs).toHaveLength(5);
+    expect(post?.content).toContainEqual(
+      expect.objectContaining({
+        type: "table",
+        headers: ["Discount", "New price", "Profit per item", "New margin", "Profit lost"],
+      }),
+    );
+  });
 });
