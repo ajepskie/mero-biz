@@ -3,18 +3,23 @@ export type PricingMarket = "NP" | "PH";
 export const pricingTiers = ["Basic", "Professional", "Premium"] as const;
 export type PricingTier = (typeof pricingTiers)[number];
 
-export const pricingTerms = [3, 6, 12] as const;
+export const pricingTerms = [12, 6, 3] as const;
 export type PricingTerm = (typeof pricingTerms)[number];
 
-export const pricingPrices: Record<PricingMarket, Record<PricingTier, number | null>> = {
-  NP: { Basic: null, Professional: 16650, Premium: null },
-  PH: { Basic: 3000, Professional: 5750, Premium: 7500 },
-};
-
-export const pricingTermDiscounts: Record<PricingTerm, number> = {
-  3: 10,
-  6: 15,
-  12: 0,
+export const pricingPrices: Record<
+  PricingMarket,
+  Record<PricingTier, Record<PricingTerm, number | null>>
+> = {
+  NP: {
+    Basic: { 12: null, 6: null, 3: null },
+    Professional: { 12: 16650, 6: 7076, 3: 3746 },
+    Premium: { 12: null, 6: null, 3: null },
+  },
+  PH: {
+    Basic: { 12: 3000, 6: 1850, 3: 1000 },
+    Professional: { 12: 5000, 6: 3250, 3: 2000 },
+    Premium: { 12: 7500, 6: 4150, 3: 3000 },
+  },
 };
 
 export function getPricingPrice(
@@ -22,10 +27,7 @@ export function getPricingPrice(
   tier: PricingTier,
   months: PricingTerm,
 ): number | null {
-  const annualPrice = pricingPrices[market][tier];
-  if (annualPrice === null) return null;
-
-  return Math.round((annualPrice * months * (100 - pricingTermDiscounts[months])) / 1200);
+  return pricingPrices[market][tier][months];
 }
 
 export const pricingFeatures: {

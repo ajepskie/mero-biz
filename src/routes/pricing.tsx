@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createFileRoute } from "@tanstack/react-router";
@@ -6,13 +5,39 @@ import {
   getPricingMarket,
   getPricingPrice,
   pricingFeatures,
-  pricingTermDiscounts,
   pricingTerms,
   pricingTiers,
   pricingWhatsappUrls,
   type PricingTerm,
   type PricingTier,
 } from "@/lib/pricing";
+
+const pricingCardGradients: Record<PricingTier, string> = {
+  Basic: "from-cyan-500 via-sky-700 to-slate-900",
+  Professional: "from-fuchsia-500 via-purple-700 to-indigo-900",
+  Premium: "from-rose-400 via-red-600 to-rose-800",
+};
+
+const pricingHighlights: Record<PricingTier, string[]> = {
+  Basic: [
+    "1 business branch",
+    "POS billing and inventory",
+    "Khata, expenses, and reports",
+    "Basic offline AI shortcuts",
+  ],
+  Professional: [
+    "Up to 3 business branches",
+    "Staff logins and role permissions",
+    "Restaurant, salon, hotel, and wholesale tools",
+    "Cloud sync, barcode tools, and tax compliance",
+  ],
+  Premium: [
+    "Unlimited business branches",
+    "Mero AI cloud live copilot",
+    "Restaurant kiosk and salon booking portal",
+    "Cooperative suite and priority support",
+  ],
+};
 
 const getVisitorPricingMarket = createServerFn({ method: "GET" }).handler(async () => {
   const request = getRequest() as Request & { cf?: { country?: string } };
@@ -43,14 +68,8 @@ export const Route = createFileRoute("/pricing")({
 
 function Pricing() {
   const { market } = Route.useLoaderData();
-  const [selectedTier, setSelectedTier] = useState<PricingTier | null>(null);
-  const [selectedTerm, setSelectedTerm] = useState<PricingTerm>(12);
   const currencyPrefix = market === "NP" ? "NPR " : "₱";
-  const selectedPrice = selectedTier
-    ? getPricingPrice(market, selectedTier, selectedTerm)
-    : null;
-  const formattedPrice = selectedPrice === null ? null : new Intl.NumberFormat("en").format(selectedPrice);
-  const selectedTermLabel = selectedTerm === 12 ? "1 year" : `${selectedTerm} months`;
+  const numberFormat = new Intl.NumberFormat("en");
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
@@ -69,69 +88,80 @@ function Pricing() {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-3">
-        {pricingTiers.map((tier) => (
-          <button
-            key={tier}
-            type="button"
-            aria-pressed={selectedTier === tier}
-            onClick={() => setSelectedTier(tier)}
-            className={`rounded-2xl border p-5 text-left transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              selectedTier === tier ? "border-primary bg-primary/5 shadow-sm" : "bg-card"
-            }`}
-          >
-            <span className="block font-display text-xl font-bold">{tier}</span>
-            <span className="mt-1 block text-sm text-muted-foreground">Select to view pricing</span>
-          </button>
-        ))}
-      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {pricingTiers.map((tier) => {
+          const annualPrice = getPricingPrice(market, tier, 12);
 
-      <div className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-3">
-        {pricingTerms.map((months) => (
-          <button
-            key={months}
-            type="button"
-            aria-pressed={selectedTerm === months}
-            onClick={() => setSelectedTerm(months)}
-            className={`rounded-full border px-5 py-2 text-sm font-semibold transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              selectedTerm === months ? "border-primary bg-primary/5 text-primary" : "bg-card"
-            }`}
-          >
-            {months === 12 ? "1 year" : `${months} months`}
-            {months !== 12 && ` · ${pricingTermDiscounts[months]}% off`}
-          </button>
-        ))}
-      </div>
-
-      <div className="mx-auto mt-5 max-w-4xl" aria-live="polite">
-        {selectedTier && (
-          <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-            <p className="font-semibold">
-              {selectedTier} · {selectedTermLabel}
-            </p>
-            {selectedPrice ? (
-              <p className="mt-2 font-display text-4xl font-bold">
-                {currencyPrefix}
-                {formattedPrice}
-              </p>
-            ) : (
-              <>
-                <p className="mt-2 font-display text-3xl font-bold">Contact us</p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Ask our team for {selectedTier} pricing.
+          return (
+            <article
+              key={tier}
+              className="overflow-hidden rounded-3xl border bg-card shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                className={`relative overflow-hidden bg-gradient-to-br ${pricingCardGradients[tier]} px-6 pb-7 pt-6 text-primary-foreground`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10"
+                />
+                <h2 className="relative inline-flex rounded-full bg-white px-5 py-2 text-sm font-bold uppercase tracking-[0.16em] text-slate-900 shadow">
+                  {tier}
+                </h2>
+                <p className="relative mt-7 text-sm font-medium text-white/85">1 year</p>
+                <p className="relative mt-1 font-display text-4xl font-bold">
+                  {annualPrice === null
+                    ? "Contact us"
+                    : `${currencyPrefix}${numberFormat.format(annualPrice)}`}
                 </p>
+              </div>
+
+              <div className="p-6">
+                {annualPrice === null ? (
+                  <p className="text-sm text-muted-foreground">
+                    Contact our team for {tier} pricing.
+                  </p>
+                ) : (
+                  <dl className="space-y-3">
+                    {pricingTerms.slice(1).map((months) => {
+                      const price = getPricingPrice(market, tier, months);
+
+                      return (
+                        <div
+                          key={months}
+                          className="flex items-center justify-between border-b pb-3 last:border-0"
+                        >
+                          <dt className="text-sm text-muted-foreground">{months} months</dt>
+                          <dd className="font-semibold">
+                            {price === null ? "Contact us" : `${currencyPrefix}${numberFormat.format(price)}`}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                )}
+
+                <h3 className="mt-6 font-semibold">Overview</h3>
+                <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
+                  {pricingHighlights[tier].map((highlight) => (
+                    <li key={highlight} className="flex gap-2">
+                      <span aria-hidden="true" className="font-bold text-primary">✓</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
                 <a
                   href={pricingWhatsappUrls[market]}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex items-center rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground transition hover:scale-105"
+                  className={`mt-7 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r ${pricingCardGradients[tier]} px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110`}
                 >
-                  Contact sales about {selectedTier}
+                  Contact sales about {tier}
                 </a>
-              </>
-            )}
-          </div>
-        )}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <div className="mt-12 overflow-x-auto rounded-2xl border bg-card shadow-sm">
