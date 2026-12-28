@@ -74,6 +74,20 @@ describe("Download links", () => {
     expect(post?.faqs).toHaveLength(5);
   });
 
+  it("includes the sari-sari store inventory guide with Pexels metadata", () => {
+    const post = posts.find(({ slug }) => slug === "inventory-tracking-sari-sari-store");
+
+    expect(post).toBeDefined();
+    expect(post?.inLanguage).toBe("en-PH");
+    expect(post?.image).toMatchObject({
+      src: "/images/blog-inventory-tracking-sari-sari-store.jpg",
+      alt: expect.stringMatching(/sari-sari store|small local shop/i),
+      photoUrl: expect.stringContaining("pexels.com"),
+      credit: "Mico Medel",
+    });
+    expect(post?.faqs).toHaveLength(5);
+  });
+
   it("includes the profit margin and product pricing guide", () => {
     const post = posts.find(
       ({ slug }) => slug === "how-to-compute-profit-margin-philippines",

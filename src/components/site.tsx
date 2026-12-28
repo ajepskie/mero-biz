@@ -1608,6 +1608,256 @@ export const posts: BlogPost[] = [
       },
     ],
   },
+  {
+    author: "Hekbean",
+    authorUrl: "https://www.linkedin.com/in/ajep-aguirre/",
+    authorDescription: "Mero Biz",
+    slug: "inventory-tracking-sari-sari-store",
+    title: "Inventory Tracking for Sari-Sari Stores and Small Shops",
+    date: "Dec 28, 2026",
+    dateModified: "Dec 28, 2026",
+    inLanguage: "en-PH",
+    excerpt:
+      "Learn simple inventory tracking for a sari-sari store: what to record, when to reorder, how to catch missing stock, and how to handle expiry dates.",
+    image: {
+      src: "/images/blog-inventory-tracking-sari-sari-store.jpg",
+      alt: "Sari-sari store owner checking products and inventory in a small local shop.",
+      photoUrl: "https://www.pexels.com/photo/woman-using-phone-in-a-small-local-shop-37212313/",
+      credit: "Mico Medel",
+    },
+    content: [
+      { type: "heading", level: 2, text: "Quick Answer" },
+      {
+        type: "paragraph",
+        content: [
+          "To track inventory in a sari-sari store, list every item with its cost, selling price, and quantity on hand. Record purchases and sales, count fast-moving stock every week, and set a reorder point for each item. Check expiry dates monthly and review products that have not sold in 30 to 60 days.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Why Inventory Is Where Small Philippine Stores Lose Money",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "A sari-sari store holds cash on its shelves. Running out of a popular item loses a sale, while overbuying a slow item leaves cash unused. Products can also go missing, expire, or be taken home without a record. The peso figures below are illustrative examples; use your own prices.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 1: List Your Fast-Selling Items" },
+      {
+        type: "paragraph",
+        content: [
+          "Start with the 30 items you sell most often instead of trying to list everything on day one. Record the item name and size, supplier cost, selling price, quantity on hand, and reorder level.",
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Item", "Cost", "Price", "On Hand", "Reorder At"],
+        rows: [
+          ["Instant noodles, 60g", "₱8", "₱10", "40", "18"],
+          ["Soft drink, 500ml", "₱22", "₱25", "24", "12"],
+          ["Coffee sachet", "₱3", "₱5", "60", "25"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 2: Do a Clean Starting Stock Count" },
+      {
+        type: "paragraph",
+        content: [
+          "Physically count every item and write the number down. This opening stock becomes the base for later purchases and sales. Without an accurate starting count, stock records will never match the shelves.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 3: Set a Reorder Point" },
+      {
+        type: "paragraph",
+        content: [
+          "A reorder point tells you to buy more before a fast-selling item runs out. Use this formula:",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Reorder point = (average daily sales × days to restock) + safety stock",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "For example, if you sell about 6 packs of noodles a day, restocking takes 2 days, and you want a safety stock of 6 packs, your reorder point is (6 × 2) + 6 = 18 packs.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 4: Count Weekly and Catch Missing Stock" },
+      {
+        type: "paragraph",
+        content: [
+          "Count fast-moving items once a week and compare the physical count with expected stock:",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Expected stock = opening stock + items bought - items sold",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "If you start with 50 coffee sachets, buy 30, and sell 38, your expected stock is 42. If you count 38, four sachets are missing. At a cost of ₱8 each, that is ₱32 lost for one item this week.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Small gaps are normal, but repeated gaps need investigation. Common causes are unrecorded sales, utang not written down, home use, damaged or expired goods, and counting mistakes.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 5: Handle Expiry Dates" },
+      {
+        type: "paragraph",
+        content: [
+          "Use first-expired, first-out: put older stock in front and newer stock behind it. Once a month, check the dates on food, drinks, and personal-care items. Move products close to expiry to a visible spot and sell them first.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 6: Separate Home Use From Store Stock" },
+      {
+        type: "paragraph",
+        content: [
+          "Taking an item for family use is normal, but it hides real profit if it is never recorded. Record it as a withdrawal for home use or pay for it from your own pocket.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Step 7: Review Items That Do Not Sell" },
+      {
+        type: "paragraph",
+        content: [
+          "Once a month, check products with no sales for 30 to 60 days. Move them to eye level, bundle them with popular items, or discount them after you ",
+          { text: "compute the margin", href: "/blog/how-to-compute-profit-margin-philippines/" },
+          ". Stop reordering slow items until they move.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Do a Year-End Stock Count",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "Count everything, separate expired or damaged goods, and start January with accurate numbers. If you are deciding whether to move from a notebook, compare ",
+          { text: "notebook, Excel, and business app options", href: "/blog/notebook-vs-excel-vs-business-app/" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Where Mero Biz Fits" },
+      {
+        type: "paragraph",
+        content: [
+          "Hand counting works for a small item list, but updating stock after every sale becomes difficult as the store grows. Mero Biz is a business management app for Philippine store owners and includes POS billing, inventory records, barcode scanning, batch tracking, and expiry protection. It works offline, so sales and stock updates remain available when the internet is unstable.",
+        ],
+      },
+      {
+        type: "paragraph",
+        content:
+          ["New to Mero Biz? Read ", { text: "why Philippine business owners use Mero Biz", href: "/blog/why-use-mero-biz/" }, "."],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Ready to Stop Guessing What's on Your Shelves?",
+      },
+      {
+        type: "paragraph",
+        content: [
+          "See how Mero Biz can help you keep stock and sales in one place: ",
+          { text: "View Mero Biz Plans and Pricing", href: "/pricing" },
+          ".",
+        ],
+      },
+      { type: "heading", level: 2, text: "Key Takeaways" },
+      {
+        type: "list",
+        items: [
+          "Start with the 30 fastest-selling items, then add the rest.",
+          "Do a starting count so inventory records match the shelves.",
+          "Use a reorder point: (daily sales × days to restock) + safety stock.",
+          "Count weekly and compare against expected stock to catch missing items.",
+          "Use first-expired, first-out and review slow items monthly.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Frequently Asked Questions" },
+      { type: "heading", level: 3, text: "How do I track inventory in a sari-sari store?" },
+      {
+        type: "paragraph",
+        content: [
+          "List items with their cost, selling price, and quantity on hand. Record purchases and sales, count fast-moving stock every week, and compare the physical count with your records.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How do I know when to reorder an item?" },
+      {
+        type: "paragraph",
+        content: [
+          "Multiply average daily sales by supplier or market restock days, then add safety stock. When stock reaches that reorder point, place an order.",
+        ],
+      },
+      { type: "heading", level: 3, text: "Why is my stock count lower than my records?" },
+      {
+        type: "paragraph",
+        content: [
+          "Common causes are unrecorded sales, utang not written down, products taken for home use, damaged or expired goods, and counting mistakes.",
+        ],
+      },
+      { type: "heading", level: 3, text: "How often should I count my stock?" },
+      {
+        type: "paragraph",
+        content: [
+          "Count fast-moving items weekly and do a full count monthly. A year-end count helps reset accurate opening balances.",
+        ],
+      },
+      { type: "heading", level: 3, text: "What should I do with items that do not sell?" },
+      {
+        type: "paragraph",
+        content: [
+          "Check items with no sales for 30 to 60 days. Move them to a visible spot, bundle them with fast sellers, or discount them after computing the margin. Stop reordering slow items until they move.",
+        ],
+      },
+      { type: "rule" },
+      { type: "heading", level: 2, text: "About the Author" },
+      {
+        type: "paragraph",
+        content: [
+          "Hekbean is a Filipino graphic artist with a marketing background who builds digital tools for small business owners, including ",
+          { text: "Mero Biz", href: "/" },
+          ".",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I track inventory in a sari-sari store?",
+        answer:
+          "List items with their cost, selling price, and quantity on hand. Record purchases and sales, count fast-moving stock every week, and compare the physical count with your records.",
+      },
+      {
+        question: "How do I know when to reorder an item?",
+        answer:
+          "Multiply average daily sales by supplier or market restock days, then add safety stock. When stock reaches that reorder point, place an order.",
+      },
+      {
+        question: "Why is my stock count lower than my records?",
+        answer:
+          "Common causes are unrecorded sales, utang not written down, products taken for home use, damaged or expired goods, and counting mistakes.",
+      },
+      {
+        question: "How often should I count my stock?",
+        answer:
+          "Count fast-moving items weekly and do a full count monthly. A year-end count helps reset accurate opening balances.",
+      },
+      {
+        question: "What should I do with items that do not sell?",
+        answer:
+          "Check items with no sales for 30 to 60 days. Move them to a visible spot, bundle them with fast sellers, or discount them after computing the margin. Stop reordering slow items until they move.",
+      },
+    ],
+  },
 ];
 
 export const postsNewestFirst = [...posts].sort(
