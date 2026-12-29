@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { Header, Footer } from "../components/site";
+import { Header, Footer, PLAY_URL, STORE_URL } from "../components/site";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -72,21 +72,49 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Mero Biz" },
-      { name: "description", content: "Offline-first ERP & POS" },
+      {
+        name: "description",
+        content:
+          "Mero Biz is an offline-first ERP and POS for retail, restaurants, hotels, salons, wholesale and cooperatives.",
+      },
       { name: "author", content: "Mero Biz" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "google-adsense-account", content: "ca-pub-1594764610843061" },
       { property: "og:title", content: "Mero Biz" },
-      { property: "og:description", content: "Offline-first ERP & POS" },
+      {
+        property: "og:description",
+        content:
+          "Run your whole business offline with Mero Biz ERP and POS.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://merobiz.online/" },
+      { property: "og:site_name", content: "Mero Biz" },
+      { property: "og:locale", content: "en_PH" },
+      {
+        property: "og:image",
+        content: "https://merobiz.online/mero-biz-social.png",
+      },
+      { property: "og:image:width", content: "1270" },
+      { property: "og:image:height", content: "760" },
+      { property: "og:image:alt", content: "Mero Biz offline-first ERP and POS" },
+      { name: "twitter:title", content: "Mero Biz" },
+      {
+        name: "twitter:description",
+        content: "Offline-first ERP and POS for modern small businesses.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      
+      {
+        name: "twitter:image",
+        content: "https://merobiz.online/mero-biz-social.png",
+      },
+      {
+        name: "twitter:image:alt",
+        content: "Mero Biz offline-first ERP and POS",
+      },
     ],
     links: [
       {
@@ -95,6 +123,38 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://merobiz.online/#organization",
+          name: "Mero Biz",
+          alternateName: ["मेरो बिज", "Karobar Ghar"],
+          url: "https://merobiz.online/",
+          logo: "https://merobiz.online/images/mero-biz-logo.svg",
+          sameAs: [
+            "https://www.facebook.com/merobizph/",
+            "https://www.instagram.com/merobizph/",
+            STORE_URL,
+            PLAY_URL,
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://merobiz.online/#website",
+          url: "https://merobiz.online/",
+          name: "Mero Biz",
+          publisher: { "@id": "https://merobiz.online/#organization" },
+          inLanguage: "en",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

@@ -30,7 +30,7 @@ export function createSitemap() {
   const entries = [
     ...staticEntries.map(
       (path) =>
-        `  <url>\n    <loc>${escapeXml(`${siteOrigin}${path}`)}</loc>\n  </url>`,
+        `  <url>\n    <loc>${escapeXml(`${siteOrigin}${path}`)}</loc>\n    <changefreq>${path === "/" ? "weekly" : "monthly"}</changefreq>\n    <priority>${path === "/" ? "1.0" : "0.8"}</priority>\n  </url>`,
     ),
     ...posts.map(
       ({ slug, date, dateModified }) => {

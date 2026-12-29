@@ -50,14 +50,49 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
-    if (url.protocol === "http:" && url.hostname === "merobiz.online") {
-      return Response.redirect(`https://merobiz.online${url.pathname}${url.search}`, 308);
+    const isProductionHost =
+      url.hostname === "merobiz.online" || url.hostname === "www.merobiz.online";
+
+    if (isProductionHost) {
+      let pathname = url.pathname;
+      if (
+        pathname !== "/" &&
+        pathname !== "/sitemap.xml" &&
+        pathname !== "/robots.txt" &&
+        !pathname.includes(".") &&
+        !pathname.endsWith("/")
+      ) {
+        pathname = `${pathname}/`;
+      }
+
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "merobiz.online" ||
+        pathname !== url.pathname
+      ) {
+        const redirect = Response.redirect(
+          `https://merobiz.online${pathname}${url.search}`,
+          308,
+        );
+        redirect.headers.set(
+          "strict-transport-security",
+          "max-age=31536000; includeSubDomains",
+        );
+        return redirect;
+      }
     }
 
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (url.hostname === "merobiz.online" && url.protocol === "https:") {
+        normalized.headers.set(
+          "strict-transport-security",
+          "max-age=31536000; includeSubDomains",
+        );
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
